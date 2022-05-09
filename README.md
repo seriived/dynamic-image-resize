@@ -5,7 +5,7 @@ Docker-based WordPress Development Environment
 ## Prerequisites
 
 1. Docker / Docker for Mac
-2. [DIP](https://github.com/bibendi/dip)
+2. [DIP](https://github.com/bibendi/dip) - Make sure the `dip` command is available in your Terminal, cmd, etc.
 3. [Mutagen](https://mutagen.io/documentation/introduction/installation) and [Mutagen-compose](https://github.com/mutagen-io/mutagen-compose#installation) (optional)
 
 ## Installation
