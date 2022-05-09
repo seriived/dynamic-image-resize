@@ -1,0 +1,93 @@
+FROM composer:1 AS composer
+FROM php:7.4-apache
+
+COPY --from=composer /usr/bin/composer /usr/bin/composer
+
+# This allows us to easily install php extensions
+# https://github.com/mlocati/docker-php-extension-installer
+ADD https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
+
+RUN chmod +x /usr/local/bin/install-php-extensions && \
+    install-php-extensions \
+		gd \
+		imagick \
+		mysqli \
+		pdo_mysql \
+		zip \
+		redis \
+		soap \
+		xdebug
+
+# Set root to /frontend, to avoid changing all apps
+ENV APACHE_DOCUMENT_ROOT /var/www/frontend
+RUN sed -ri -e "s!/var/www/html!${APACHE_DOCUMENT_ROOT}!g" /etc/apache2/sites-available/*.conf
+RUN sed -ri -e "s!/var/www/!${APACHE_DOCUMENT_ROOT}!g" /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
+
+# activate rewrites
+RUN a2enmod rewrite
+
+# install and enable mysql - needed by wpcli
+# install less for wp-cli help text
+RUN apt-get update \
+    && apt-get -y install default-mysql-client less \
+	# <tab> auto-completion during SSH sessions
+	bash-completion \
+	#install rsync
+	rsync \
+	#zip stuff - needed for composer
+	zip unzip \
+	# git - needed for composer
+	git
+	
+
+# mysql client configs
+COPY ./etc/mysql/conf.d/client.cnf /etc/mysql/conf.d/client.cnf
+
+# wp-cli
+RUN curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar && \
+    chmod +x wp-cli.phar && \
+    mv wp-cli.phar /usr/local/bin/wp-cli
+
+# wrap wp-cli to prepend --allow-root flag
+RUN echo "#!/bin/sh\n/usr/local/bin/wp-cli --allow-root \"\$@\"" > /usr/local/bin/wp && \
+    chmod +x /usr/local/bin/wp
+
+# Remove the default html folder
+RUN rm -rf /var/www/html
+
+# Set args
+ARG GITLAB_USER_LOGIN=''
+ARG IMGPROXY_KEY=''
+ARG IMGPROXY_SALT=''
+ARG IMGPROXY_URL=''
+ARG WP_ENVIRONMENT_TYPE=''
+
+# Set Enviroment variables. use ARG to accept them from the build enviroment (Gitlab pipelines)
+ENV PCO_USER=${GITLAB_USER_LOGIN}
+ENV IMGPROXY_KEY=${IMGPROXY_KEY}
+ENV IMGPROXY_SALT=${IMGPROXY_SALT}
+ENV IMGPROXY_URL=${IMGPROXY_URL}
+ENV WP_ENVIRONMENT_TYPE=${WP_ENVIRONMENT_TYPE}
+ENV GITLAB_TOKEN=${GITLAB_TOKEN}
+ENV SSH_AUTH_SOCK=/run/host-services/ssh-auth.sock
+# ENV GITLAB_TOKEN=${GITLAB_TOKEN}
+# ENV PCO_ENVIRONMENT_NAME=${CI_ENVIRONMENT_NAME}
+# ENV PCO_ENVIRONMENT_URL=${CI_ENVIRONMENT_URL}
+
+# Update Apache Configuration
+# Maybe php.ini-production instead ?
+RUN cp "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
+
+# Place ng.ini into conf.d folder
+COPY ./etc/php/ng.ini "$PHP_INI_DIR/conf.d/ng.ini"
+
+# Setup WAPU executable
+RUN echo 'export PATH="/opt/wapu:$PATH"' >> ~/.bashrc
+
+# Disable bash history file
+RUN echo 'HISTFILE=/dev/null' >> ~/.bashrc
+
+# Trust pcotool over SSH
+RUN mkdir -p ~/.ssh
+RUN ssh-keyscan -H pcotool01.prod.ng.pco.dk >> ~/.ssh/known_hosts
+RUN ssh-keyscan -H gitlab.peytz.dk >> ~/.ssh/known_hosts

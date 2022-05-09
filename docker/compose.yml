@@ -1,0 +1,199 @@
+version: '3'
+
+x-web-block: &web-block
+  image: wp-local-docker:7.4-apache
+  links:
+    - database:mysql.localhost # make our "database" service available on "mysql.localhost" hostname
+  environment:
+    - GITLAB_TOKEN
+    - SSH_AUTH_SOCK=/run/host-services/ssh-auth.sock
+    - WP_DOCKER_DEV=True
+  networks:
+    - peytzwp
+
+x-volumes:
+  - &ssh-agent-volume
+    /run/host-services/ssh-auth.sock:/run/host-services/ssh-auth.sock:ro
+
+networks:
+  peytzwp:
+    name: peytzwp
+    driver: bridge
+    attachable: true
+
+services:
+  # ------------ Base apache image ----
+  web:
+    <<: *web-block
+    volumes:
+      - *ssh-agent-volume
+      - "${PWD}:/var/www"
+    working_dir: /var/www/
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        WP_ENVIRONMENT_TYPE: ${WP_ENVIRONMENT_TYPE:-local}
+        # GITLAB_USER_LOGIN: ${GITLAB_USER_LOGIN?:GITLAB_USER_LOGIN missing}
+        IMGPROXY_KEY: ${IMGPROXY_KEY:-d39dbcbc278500877f0339b4695568aa24787940cb3183956bc9e4afac94200a0e8e6a691df28af2c656c7a9bf1c8f5cc62a79f26c7646899b9f31359f2a3d33}
+        IMGPROXY_SALT: ${IMGPROXY_SALT:-4bb0e133cad35e27b29d3402e12bde5dea2fd584751627ce18b6102a6a236324900bc7ed5aa6c308c0ec4113c4ec50c2b722ac08e6740edf440ac70abd056bac}
+        IMGPROXY_URL: ${IMGPROXY_URL:-imgproxy-stage.peytz.dk}
+        # GITLAB_TOKEN: ${GITLAB_TOKEN}
+    labels:
+      # This is enableing treafik to proxy this service
+      - "traefik.enable=true"
+      # - "traefik.http.routers.example.entrypoints=web"
+      # Here we have to define the URL
+      - "traefik.http.routers.${APP_ID}.rule=HostRegexp(`${APP_ID}.test`, `{subdomain:[a-zA-Z0-9-_]+}.${APP_ID}.test`)"
+      # Here we are defining wich entrypoint should be used by clients to access this service
+      # - "traefik.http.routers.example.entrypoints=peytzwp"
+      # Here we define in wich network treafik can find this service
+      - "traefik.docker.network=peytzwp"
+      # This is the port that traefik should proxy
+      - "traefik.http.services.${APP_ID}.loadbalancer.server.port=80"
+      # - -entrypoints.web.address=:80
+  
+  wapu:
+    <<: *web-block
+    volumes:
+      - *ssh-agent-volume
+      - ../www:/host/www
+      - ../wapu:/opt/wapu
+    working_dir: ${WAPU_PROJECT_PATH}
+    
+  # ------------- Proxy -------------
+  reverse-proxy:
+    image: traefik:v2.6
+    command:
+      - --api.insecure=true 
+      - --providers.docker
+      - --providers.docker.exposedbydefault=false
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - peytzwp
+
+  #------------- DATABASE STACK -------------
+  #------------- DATABASE -------------
+  database:
+    image: mysql:8-oracle
+    volumes:
+      - mysql-data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+
+    networks:
+      - peytzwp
+
+  # ------------- PHPMYADMIN -------------
+  phpmyadmin:
+    depends_on:
+      - database
+    image: phpmyadmin:latest
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      PMA_USER: root
+      PMA_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    links:
+      - database:db
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.phpmyadmin.rule=Host(`phpmyadmin.test`)"
+      - "traefik.http.services.phpmyadmin.loadbalancer.server.port=80"
+      - "traefik.docker.network=peytzwp"
+    networks:
+      - peytzwp
+
+# ------------- REDIS STACK -------------
+  # ------------- REDIS -------------
+  redis:
+    image: 'bitnami/redis:latest'
+    ports:
+      - '6379'
+    environment:
+      - ALLOW_EMPTY_PASSWORD=yes # dont care about pw locally
+      - REDIS_DISABLE_COMMANDS=FLUSHDB,FLUSHALL,CONFIG
+    # let redis act as memcached, so we have a maxlimit of storage usage on our machines, and rotates by "last read unit"
+    command: /opt/bitnami/scripts/redis/run.sh --maxmemory 200mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis-data:/bitnami/redis/data
+    networks:
+      - peytzwp
+
+# ------------- REDIS COMMANDER -------------
+  redis-commander:
+    hostname: redis-commander
+    image: rediscommander/redis-commander:latest
+    restart: always
+    environment:
+    - REDIS_HOSTS=local:redis:6379
+    ports:
+    - "8081:8081"
+    labels:
+      # Not working at the moment. use http://127.0.0.1:8081 instead
+      - "traefik.enable=true"
+      - "traefik.http.routers.redis-commander.rule=Host(`redis-commander.localhost`)"
+      - "traefik.http.routers.redis-commander.service=redis-commander-svc"
+      - "traefik.http.services.redis-commander-svc.loadbalancer.server.port=8081"
+      # - traefik.port=8081
+    depends_on:
+      - redis
+    networks:
+      - peytzwp
+
+  # ------------- ELASTIC STACK -------------
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.10.2
+    profiles:
+      - es
+    environment:
+      - xpack.security.enabled=false
+      - discovery.type=single-node
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    cap_add:
+      - IPC_LOCK
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+    ports:
+      - 9200:9200
+    expose:
+      - "9200"
+    networks:
+      - peytzwp
+
+  kibana:
+    container_name: kibana
+    image: docker.elastic.co/kibana/kibana:7.10.2
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.kibana.rule=Host(`kibana.localhost`)"
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200 # address of elasticsearch docker container which kibana will connect
+    ports:
+      - 5601:5601
+    depends_on:
+      - elasticsearch # kibana will start when elasticsearch has started
+    networks:
+      - peytzwp
+    profiles:
+      - es
+
+volumes:
+  wapu:
+  wapu-www:
+  mysql-data:
+  elasticsearch-data:
+  redis-data:
+    driver: local
+  # opensearch-data1:
+  # opensearch-data2:

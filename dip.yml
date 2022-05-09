@@ -1,0 +1,29 @@
+version: '7.3'
+
+environment:
+  MYSQL_ROOT_PASSWORD: root
+  WAPU_PROJECT_PATH: /host/${DIP_WORK_DIR_REL_PATH}
+
+compose:
+  project_name: 'wp-dev-env'
+  files:
+    - ./docker/compose.yml
+    - ./docker/compose.$WP_DOCKER_USER_COMPOSE.yml
+    - ./docker/compose.local.yml
+
+interaction:
+  web:ssh:
+    service: web
+    command: bash
+
+  composer:
+    service: web
+    command: composer
+
+  wp:
+    service: web
+    command: wp
+
+  wapu:
+    service: wapu
+    command: /opt/wapu/wapu

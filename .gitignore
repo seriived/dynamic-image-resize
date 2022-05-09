@@ -1,0 +1,5 @@
+/www/*
+/wapu/*
+!/wapu
+!.gitkeep
+!/docker/compose.local.yml
