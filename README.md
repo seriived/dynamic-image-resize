@@ -73,7 +73,7 @@ You are ready to fire the docker dev stack. Ensure your SSH agent has started an
 ```bash
 $ ssh-add -l
 ```
-The command above should show your key(s). If this is not the case please setup your ssh-agent.
+The command above should show your key(s). If this is not the case please setup your ssh-agent. It will be shared with all services that need authorization for gitlab, pcotool, etc.
 
 1. cd into your app directory.
 2. run `$ dip up -d` command and wait for all containers to start.
