@@ -98,6 +98,7 @@ If everything worked you should have a working local copy of the APP at http://a
 ## To-do
 
 Add a **What's included?** to describe all services.
-
+A few more words about DIP and why it's useful.
+Known issues?
 
 This is heavily based on the work of JVN (https://gitlab.peytz.dk/wp/toolbox/wp-docker-local)
