@@ -6,7 +6,7 @@ Docker-based WordPress Development Environment
 
 1. Docker / Docker for Mac
 2. [DIP](https://github.com/bibendi/dip)
-3. [Mutagen](https://mutagen.io/documentation/introduction/installation) (optional)
+3. [Mutagen](https://mutagen.io/documentation/introduction/installation) and [Mutagen-compose](https://github.com/mutagen-io/mutagen-compose#installation) (optional)
 
 ## Installation
 
