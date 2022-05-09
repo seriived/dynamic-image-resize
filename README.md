@@ -45,7 +45,7 @@ This needs to be done once or after applying updates.
 
 At this point you should have the following structure:
 
-    wp-local-docker
+    wp-docker-dev-env
     ├── docker
     │   ├── etc
     │   ├── Dockerfile
