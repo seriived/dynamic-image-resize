@@ -14,7 +14,7 @@ Docker-based WordPress Development Environment
 2. cd into the project and clone wapu
 
 ```bash
-cd wp-docker-local && git clone git@gitlab.peytz.dk:wp/wapu.git`
+cd wp-docker-dev-env && git clone git@gitlab.peytz.dk:wp/wapu.git`
 ```
 
 ### Mutagen (optional)
