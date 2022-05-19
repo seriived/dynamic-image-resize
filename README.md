@@ -5,8 +5,64 @@ Docker-based WordPress Development Environment
 ## Prerequisites
 
 1. Docker / Docker for Mac
-2. [DIP](https://github.com/bibendi/dip) - Make sure the `dip` command is available in your Terminal, cmd, etc.
-3. [Mutagen](https://mutagen.io/documentation/introduction/installation) and [Mutagen-compose](https://github.com/mutagen-io/mutagen-compose#installation) (optional)
+2. Ruby
+    
+Check if you have Ruby installed. In your terminal you should be able to execute:
+
+```bash
+$ ruby --version
+$ gem
+```
+
+### Installing Ruby
+
+**Mac**
+
+Ruby should already be installed.
+
+**Windows**
+
+You can use [winget](https://github.com/microsoft/winget-cli) (official package manager for Windows). Check if you have it on your system:
+
+    $ winget --version
+
+To use `winget` in GIT-Bash you need to create the following alias in your `~/.bash_profile`. Otherwise you might be getting `"Permission denied"` errors.
+
+
+```bash
+alias winget="winpty winget"
+```
+
+```bash
+$ winget install -e --id RubyInstallerTeam.Ruby
+```
+
+Alternatively you could just go to [ruby installer website](https://rubyinstaller.org/), download the Windows Installer and install it manually.
+
+Make sure `gem` is in your `$PATH`. If it's not try restaring your PC.
+
+If for some reason you still don't have the `gem` executable in your `$PATH` you can try adding it manually. First you need to figure what Ruby install dir is. Default install dir looks like that:
+
+    C:\Ruby31-x64\bin
+
+In `$PATH` variable it should be in the following format `/c/Ruby31-x64/bin`. Add the following line to your `.bashrc`
+
+    export PATH="/c/Ruby31-x64/bin:$PATH"
+
+**Linux**
+
+You can easily install Ruby (if it's not already) using your distribution's package manager:
+
+Ubuntu, Debian
+
+    $ sudo apt install ruby-full
+
+CentOS, Fedora, RHEL
+
+    $ sudo yum install ruby
+
+3. [DIP](https://github.com/bibendi/dip) - Make sure the `dip` command is available in your Terminal, cmd, etc.
+4. [Mutagen](https://mutagen.io/documentation/introduction/installation) and [Mutagen-compose](https://github.com/mutagen-io/mutagen-compose#installation) (optional)
 
 ## Installation
 
@@ -14,7 +70,7 @@ Docker-based WordPress Development Environment
 2. cd into the project and clone wapu
 
 ```bash
-cd wp-docker-dev-env && git clone git@gitlab.peytz.dk:wp/wapu.git`
+cd wp-docker-dev-env && git clone git@gitlab.peytz.dk:wp/wapu.git
 ```
 
 ### Mutagen (optional)
