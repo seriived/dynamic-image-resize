@@ -45,7 +45,7 @@ If for some reason you still don't have the `gem` executable in your `$PATH` you
 
     C:\Ruby31-x64\bin
 
-In `$PATH` variable it should be in the following format `/c/Ruby31-x64/bin`. Add the following line to your `.bashrc`
+Within `$PATH` variable it should be present in the following format `/c/Ruby31-x64/bin`. Add the following line to your `~/.bashrc`
 
     export PATH="/c/Ruby31-x64/bin:$PATH"
 
@@ -61,8 +61,22 @@ CentOS, Fedora, RHEL
 
     $ sudo yum install ruby
 
-3. [DIP](https://github.com/bibendi/dip) - Make sure the `dip` command is available in your Terminal, cmd, etc.
+3. [DIP](https://github.com/bibendi/dip)
+
+DIP is a wrapper of `docker compose` which allows reusing one compose configuration (parent directory) for multiple sub-projects (child directories) while providing us with easy interface to define commands on the host machine that are mapped to docker containers which is very convenient for development purposes. DIP is distributed as Ruby Gem.
+
+```bash
+$ gem install dip
+```
+
+Depending how Ruby is installed on you system (Mac/Linux) you might need to prefix the gem command with `sudo`.
+
+Make sure the `dip` command is available in your Terminal, GIT-bash, etc.
+
+
 4. [Mutagen](https://mutagen.io/documentation/introduction/installation) and [Mutagen-compose](https://github.com/mutagen-io/mutagen-compose#installation) (optional)
+
+Follow Mutagen's installation instructions.
 
 ## Installation
 
