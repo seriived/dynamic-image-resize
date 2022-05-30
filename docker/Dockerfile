@@ -37,7 +37,9 @@ RUN apt-get update \
 	#zip stuff - needed for composer
 	zip unzip \
 	# git - needed for composer
-	git
+	git \
+	# needed in some make files
+	parallel
 	
 
 # mysql client configs

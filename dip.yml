@@ -27,3 +27,7 @@ interaction:
   wapu:
     service: wapu
     command: /opt/wapu/wapu
+
+  make:
+    service: wapu
+    command: make
