@@ -200,6 +200,27 @@ $ dip wapu app:refresh
 
 If everything worked you should have a working local copy of the APP at http://app-id.test.
 
+## Troubleshooting
+
+Some common errors and what they mean.
+
+    ERROR: The Compose file wp-docker-box/docker/compose.yml is invalid...
+
+    Invalid top-level property "x-web-block". Valid top-level sections for this Compose file are: version, services, networks, volumes, and extensions starting with "x-".
+
+You are using unsupported (old) `docker compose` version. Make sure your docker compose version is >= 2.0.
+
+    'exec': No such file or directory - docker-compose --file wp-docker-dev-env/docker/compose.yml --project-name wp-dev-env build (Errno::ENOENT)
+
+DIP will first try to use `docker compose` first, then `docker-compose`. If you are seeing this error then neither is available in your `$PATH`.
+
+
+    WARN[0000] The "PWD" variable is not set. Defaulting to a blank string.
+    
+We rely on `$PWD` shell variable a lot but it could be lost if sudo is used to run the `dip` command (`$ sudo dip ...`). Don't use sudo.
+
+---
+
 ## To-do
 
 Add a **What's included?** to describe all services.
