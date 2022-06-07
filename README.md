@@ -91,6 +91,26 @@ Restart your terminal/GIT-Bash
 
 Follow Mutagen's installation instructions.
 
+### Verify prerequisites
+
+At this point you should be able to execute the following commands in your Terminal/GIT-Bash.
+
+```bash
+$ docker compose version
+Docker Compose version v2.4.1
+
+$ dip version
+7.3.1
+
+# if using mutagen
+$ mutagen-compose version
+Mutagen version 0.14.0
+Compose version v2.4.1
+Docker version v20.10.12
+```
+
+If this is not the case then your `$PATH` is not up to date. On Windows try logging in and out or even restaring your PC.
+
 ## Installation
 
 1. Clone this repo to your file system.
