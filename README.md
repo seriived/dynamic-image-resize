@@ -63,7 +63,9 @@ CentOS, Fedora, RHEL
 
 3. [DIP](https://github.com/bibendi/dip)
 
-DIP is a wrapper of `docker compose` which allows reusing one compose configuration (parent directory) for multiple sub-projects (child directories) while providing us with easy interface to define commands on the host machine that are mapped to docker containers which is very convenient for development purposes. DIP is distributed as Ruby Gem.
+DIP is a wrapper of `docker compose` which allows reusing one compose configuration (parent directory) for multiple sub-projects (child directories) while providing us with easy interface to define commands on the host machine that are mapped to docker containers which is very convenient for development purposes. DIP is distributed as a Ruby Gem.
+
+
 
 ```bash
 $ gem install dip
