@@ -75,8 +75,19 @@ Depending how Ruby is installed on you system (Mac/Linux) you might need to pref
 
 Make sure the `dip` command is available in your Terminal, GIT-bash, etc.
 
+4. Add `GITLAB_TOKEN` env variable
 
-4. [Mutagen](https://mutagen.io/documentation/introduction/installation) and [Mutagen-compose](https://github.com/mutagen-io/mutagen-compose#installation) (optional)
+```bash
+# Bash/GIT-Bash
+echo 'export GITLAB_TOKEN="<token>"' >> ~/.bashrc
+
+# Zsh
+echo 'export GITLAB_TOKEN="<token>"' >> ~/.zshrc
+```
+
+Restart your terminal/GIT-Bash
+
+5. [Mutagen](https://mutagen.io/documentation/introduction/installation) and [Mutagen-compose](https://github.com/mutagen-io/mutagen-compose#installation) (optional)
 
 Follow Mutagen's installation instructions.
 
