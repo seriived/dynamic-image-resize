@@ -85,7 +85,9 @@ Follow Mutagen's installation instructions.
 
 ```bash
 cd wp-docker-dev-env && git clone git@gitlab.peytz.dk:wp/wapu.git
+chmod +x ./wapu/wapu
 ```
+
 
 ### Mutagen (optional)
 
