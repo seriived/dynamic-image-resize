@@ -14,6 +14,8 @@ x-web-block: &web-block
 x-volumes:
   - &ssh-agent-volume
     /run/host-services/ssh-auth.sock:/run/host-services/ssh-auth.sock:ro
+  - &git-config-volume
+    ~/.gitconfig:/etc/gitconfig:ro
 
 networks:
   peytzwp:
@@ -27,6 +29,7 @@ services:
     <<: *web-block
     volumes:
       - *ssh-agent-volume
+      - *git-config-volume
       - "${PWD}:/var/www"
     working_dir: /var/www/
     build:
