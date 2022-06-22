@@ -60,6 +60,7 @@ services:
     <<: *web-block
     volumes:
       - *ssh-agent-volume
+      - *git-config-volume
       - ../www:/host/www
       - ../wapu:/opt/wapu
     working_dir: ${WAPU_PROJECT_PATH}
