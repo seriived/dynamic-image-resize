@@ -6,16 +6,14 @@ x-web-block: &web-block
     - database:mysql.localhost # make our "database" service available on "mysql.localhost" hostname
   environment:
     - GITLAB_TOKEN
-    - SSH_AUTH_SOCK=/tmp/ssh-auth.sock
+    - SSH_AUTH_SOCK=${DOCKER_SSH_AUTH_SOCK:-/tmp/ssh-auth.sock}
     - WP_DOCKER_DEV=True
   networks:
     - peytzwp
 
 x-volumes:
   - &ssh-agent-volume
-    ${SSH_AUTH_SOCK}:/tmp/ssh-auth.sock:ro
-  - &ssh-agent-darwin
-    /run/host-services/ssh-auth.sock:/run/host-services/ssh-auth.sock:ro
+    ${HOST_SSH_AUTH_SOCK:-$SSH_AUTH_SOCK}:${DOCKER_SSH_AUTH_SOCK:-/tmp/ssh-auth.sock}:ro
 
 networks:
   peytzwp:
@@ -29,7 +27,6 @@ services:
     <<: *web-block
     volumes:
       - *ssh-agent-volume
-      - *ssh-agent-darwin
       - "${PWD}:/var/www"
     working_dir: /var/www/
     build:
@@ -60,7 +57,6 @@ services:
     <<: *web-block
     volumes:
       - *ssh-agent-volume
-      - *ssh-agent-darwin
       - ../www:/host/www
       - ../wapu:/opt/wapu
     working_dir: ${WAPU_PROJECT_PATH}

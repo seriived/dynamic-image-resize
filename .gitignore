@@ -4,3 +4,4 @@
 !/wapu
 !.gitkeep
 !/docker/compose.local.yml
+/docker/.env
