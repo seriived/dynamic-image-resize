@@ -1,0 +1,9 @@
+# overrides for Darwin (Mac)
+
+services:
+  web:
+    environment:
+      - SSH_AUTH_SOCK=/run/host-services/ssh-auth.sock
+  wapu:
+    environment:
+      - SSH_AUTH_SOCK=/run/host-services/ssh-auth.sock
