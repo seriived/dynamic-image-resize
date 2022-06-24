@@ -200,6 +200,21 @@ $ dip wapu app:refresh
 
 If everything worked you should have a working local copy of the APP at http://app-id.test.
 
+## Using the CLI commands:
+
+All common `composer`, `wp` and `wapu` commands should work when prefixed with `dip`
+
+    
+    $ dip composer update
+    $ dip composer require wpackagist-plugin/wordpress-seo
+    
+    $ dip wp --info
+    $ dip wp plugin list --status=active
+    
+    $ dip wapu list
+    $ dip wapu db:update:local
+    $ dip wapu app:deploy -e stage --current-branch
+
 ## Troubleshooting
 
 Some common errors and what they mean.
