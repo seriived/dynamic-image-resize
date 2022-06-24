@@ -5,3 +5,4 @@
 !.gitkeep
 !/docker/compose.local.yml
 /docker/.env
+.DS_Store
