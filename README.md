@@ -215,6 +215,13 @@ All common `composer`, `wp` and `wapu` commands should work when prefixed with `
     $ dip wapu db:update:local
     $ dip wapu app:deploy -e stage --current-branch
 
+
+Additionally box-deploy command is recreated:
+
+    $ dip box-deploy mosaik
+    
+This will clone the repo into the `www` folder, create the `dip.override.yml` file, update the `DB_HOST` constant in `wp-config.php`, create and will pull fresh database from production using WAPU. 
+
 ## Troubleshooting
 
 Some common errors and what they mean.

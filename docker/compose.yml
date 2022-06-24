@@ -64,6 +64,7 @@ services:
       - *git-config-volume
       - ../www:/host/www
       - ../wapu:/opt/wapu
+      - ./scripts:/tmp/pco-scripts
     working_dir: ${WAPU_PROJECT_PATH}
     
   # ------------- Proxy -------------

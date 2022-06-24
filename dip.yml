@@ -32,3 +32,9 @@ interaction:
   make:
     service: wapu
     command: make
+
+  box-deploy:
+    service: wapu
+    environment:
+      WAPU_PROJECT_PATH: /host/www
+    command: /tmp/pco-scripts/box-deploy.sh
