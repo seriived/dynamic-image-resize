@@ -17,6 +17,7 @@ RUN chmod +x /usr/local/bin/install-php-extensions && \
 		redis \
 		soap \
 		pcntl \
+		vips \
 		xdebug
 
 # Set root to /frontend, to avoid changing all apps
