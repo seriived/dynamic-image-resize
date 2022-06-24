@@ -6,16 +6,14 @@ x-web-block: &web-block
     - database:mysql.localhost # make our "database" service available on "mysql.localhost" hostname
   environment:
     - GITLAB_TOKEN
-    - SSH_AUTH_SOCK=/run/host-services/ssh-auth.sock
+    - SSH_AUTH_SOCK=${DOCKER_SSH_AUTH_SOCK:-/tmp/ssh-auth.sock}
     - WP_DOCKER_DEV=True
   networks:
     - peytzwp
 
 x-volumes:
   - &ssh-agent-volume
-    /run/host-services/ssh-auth.sock:/run/host-services/ssh-auth.sock:ro
-  - &git-config-volume
-    ~/.gitconfig:/etc/gitconfig:ro
+    ${HOST_SSH_AUTH_SOCK:-$SSH_AUTH_SOCK}:${DOCKER_SSH_AUTH_SOCK:-/tmp/ssh-auth.sock}:ro
 
 networks:
   peytzwp:

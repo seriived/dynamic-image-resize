@@ -9,7 +9,8 @@ compose:
   files:
     - ./docker/compose.yml
     - ./docker/compose.$WP_DOCKER_USER_COMPOSE.yml
-    - ./docker/compose.local.yml
+    - ./docker/compose.$DIP_OS.yml
+    - ./docker/compose.local.yml # create this file if you want to test changes
 
 interaction:
   web:ssh:
