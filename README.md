@@ -219,7 +219,7 @@ All common `composer`, `wp` and `wapu` commands should work when prefixed with `
     $ dip wapu app:deploy -e stage --current-branch
 
 
-Additionally box-deploy command is recreated:
+Additionally you can try the experimental box-deploy command:
 
     $ dip box-deploy mosaik
     
