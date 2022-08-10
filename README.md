@@ -20,36 +20,7 @@ $ gem
 
 Ruby should already be installed.
 
-**Windows**
-
-You can use [winget](https://github.com/microsoft/winget-cli) (official package manager for Windows). Check if you have it on your system:
-
-    $ winget --version
-
-To use `winget` in GIT-Bash you need to create the following alias in your `~/.bash_profile`. Otherwise you might be getting `"Permission denied"` errors.
-
-
-```bash
-alias winget="winpty winget"
-```
-
-```bash
-$ winget install -e --id RubyInstallerTeam.Ruby
-```
-
-Alternatively you could just go to [ruby installer website](https://rubyinstaller.org/), download the Windows Installer and install it manually.
-
-Make sure `gem` is in your `$PATH`. If it's not try restaring your PC.
-
-If for some reason you still don't have the `gem` executable in your `$PATH` you can try adding it manually. First you need to figure what Ruby install dir is. Default install dir looks like that:
-
-    C:\Ruby31-x64\bin
-
-Within `$PATH` variable it should be present in the following format `/c/Ruby31-x64/bin`. Add the following line to your `~/.bashrc`
-
-    export PATH="/c/Ruby31-x64/bin:$PATH"
-
-**Linux**
+**Linux / Windows (WSL2)**
 
 You can easily install Ruby (if it's not already) using your distribution's package manager:
 
@@ -71,21 +42,10 @@ DIP is a wrapper of `docker compose` which allows reusing one compose configurat
 $ gem install dip
 ```
 
-Depending how Ruby is installed on you system (Mac/Linux) you might need to prefix the gem command with `sudo`.
+
+Depending how Ruby is installed on you system (Mac/Linux) you might need to prefix the gem command with `sudo` or use the [`--user-install`](https://guides.rubygems.org/faqs/#i-installed-gems-with---user-install-and-their-commands-are-not-available) flag.
 
 Make sure the `dip` command is available in your Terminal, GIT-bash, etc.
-
-4. Add `GITLAB_TOKEN` env variable
-
-```bash
-# Bash/GIT-Bash
-echo 'export GITLAB_TOKEN="<token>"' >> ~/.bashrc
-
-# Zsh
-echo 'export GITLAB_TOKEN="<token>"' >> ~/.zshrc
-```
-
-Restart your terminal/GIT-Bash
 
 5. [Mutagen](https://mutagen.io/documentation/introduction/installation) and [Mutagen-compose](https://github.com/mutagen-io/mutagen-compose#installation) (optional)
 
@@ -109,7 +69,7 @@ Compose version v2.4.1
 Docker version v20.10.12
 ```
 
-If this is not the case then your `$PATH` is not up to date. On Windows try logging in and out or even restaring your PC.
+If this is not the case then your `$PATH` is not up to date.
 
 ## Installation
 
@@ -121,6 +81,44 @@ cd wp-docker-dev-env && git clone git@gitlab.peytz.dk:wp/wapu.git
 chmod +x ./wapu/wapu
 ```
 
+Next you need to create an `docker/.env` file from `docker/.env.example`. You have to update your `GITLAB_TOKEN` and `PCO_USER` (your company initials) env vars.
+### SSH Forwarding on MacOS
+
+When running on MacOS you need to uncomment the last lines that change `HOST_SSH_AUTH_SOCK` and `DOCKER_SSH_AUTH_SOCK` env vars. You need them to have working ssh-forwarding on MacOS.
+
+### DNS mapping for `.test` domains
+
+On Linux (not WSL2)/MacOS we can leverage `dnsmasq` with one-off configuration that will point all `.test` domains to `127.0.0.1` since that's where docker will expose our web service.
+
+#### dnsmasq on MacOS using brew
+
+    brew install dnsmasq
+    sudo cp -v $(brew --prefix dnsmasq)/homebrew.mxcl.dnsmasq.plist /Library LaunchDaemons
+    sudo mkdir -vp /etc/resolver
+    sudo bash -c 'echo "nameserver 127.0.0.1" > /etc/resolver/test'
+    sudo mkdir -p $(brew --prefix)/etc/
+    
+    cat > $(brew --prefix)/etc/dnsmasq.conf <<-EOF
+    listen-address=127.0.0.1
+    address=/.test/127.0.0.1
+    strict-order
+    EOF
+    
+    sudo launchctl stop homebrew.mxcl.dnsmasq
+    sudo killall -HUP mDNSResponder
+    sudo launchctl start homebrew.mxcl.dnsmasq
+
+On Windows you can use [Acrylic DNS Proxy](https://mayakron.altervista.org/support/acrylic/Home.htm) to accomplish the same.
+
+In Acrylic config add
+
+    127.0.0.1 *.test
+    
+#### Manual hosts management
+
+Managing hosts manually requires you to update hosts file for every app. Example for Linux/MacOS
+
+    echo "127.0.0.1 app-id.test" | sudo tee -a /etc/hosts
 
 ### Mutagen (optional)
 
@@ -246,9 +244,6 @@ We rely on `$PWD` shell variable a lot but it could be lost if sudo is used to r
 ## To-do
 
 Add a **What's included?** to describe all services.
-
-
-A few more words about DIP and why it's useful.
 
 
 Known issues?
