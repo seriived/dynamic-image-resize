@@ -74,6 +74,10 @@ If this is not the case then your `$PATH` is not up to date.
 
 ## Installation
 
+Note for WSL2 users: All that follows implies you are in the WSL2 terminal and not Git-bash or cmd.
+
+First of all, make sure your ssh-agent is up and running and you have your ssh key added at all times.
+
 1. Clone this repo to your file system.
 2. cd into the project and clone wapu
 
