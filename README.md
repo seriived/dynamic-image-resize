@@ -6,6 +6,7 @@ Docker-based WordPress Development Environment
 
 1. Docker / Docker for Mac
 2. Ruby
+3. WSL2 (Windows only)
     
 Check if you have Ruby installed. In your terminal you should be able to execute:
 
