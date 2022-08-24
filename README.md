@@ -225,6 +225,21 @@ Additionally you can try the experimental box-deploy command:
     
 This will clone the repo into the `www` folder, create the `dip.override.yml` file, update the `DB_HOST` constant in `wp-config.php`, create and will pull fresh database from production using WAPU. 
 
+### Enable ElasticSearch in an app
+
+If you need ElasticSearch and Kibana in an app you are working on you need to
+add the `COMPOSE_PROFILES` env var to the `dip.override.yml` file in app's so
+so it looks like this:
+
+```yml
+environment:
+  APP_ID: 'theappid'
+  COMPOSE_PROFILES: 'es'
+```
+
+You need to do `$ dip up` for this to take effect.
+Chances are you won't need to do this ever since fellow developer should have already done it and commited to app's repository.
+
 ## Troubleshooting
 
 Some common errors and what they mean.
