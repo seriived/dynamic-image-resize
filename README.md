@@ -240,6 +240,14 @@ environment:
 You need to do `$ dip up` for this to take effect.
 Chances are you won't need to do this ever since fellow developer should have already done it and commited to app's repository.
 
+Furthermore, you will need to add the following, in your `wp-config.php` under the section `if ( $env == 'dev' ) {`, for it to set the correct hostname.
+
+```php
+if ( getenv('WP_DOCKER_DEV') ) {
+	define( 'EP_HOST', 'http://elasticsearch:9200' );
+}
+```
+
 ## Troubleshooting
 
 Some common errors and what they mean.
