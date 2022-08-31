@@ -177,48 +177,26 @@ At this point you should have the following structure:
     ├── README.md
     └── dip.yml
 
-### Running an APP
+### Box-deploying and running an APP
 
-1. cd into the `www` folder
-2. Clone your app.
-3. (Temp) Copy `www/example/dip.override.yml` to the newly cloned app's folder and update `APP_ID` to match the actual app's ID.
-4. (Temp) Update app's `DB_HOST` constant in `frontend/wp-config.php` file to look this this (inside the Local section)
-
-```php
-  	define( 'DB_HOST',     getenv('WP_DOCKER_DEV') ? 'mysql.localhost' : 'localhost' );
-```
-
-You are ready to fire the docker dev stack. Ensure your SSH agent has started and that your key is added.
+If you have used the vagrant wp-dev-box before then you should be familiar the the `box-deploy` command. It has been ported to this docker setup.
+Before proceeding ensure your SSH agent has started and that your key is added.
 
 ```bash
 $ ssh-add -l
 ```
+
 The command above should show your key(s). If this is not the case please setup your ssh-agent. It will be shared with all services that need authorization for gitlab, pcotool, etc.
 
-1. cd into your app directory.
-2. run `$ dip up -d` command and wait for all containers to start.
-3. run `$ dip composer update` to install all composer dependencies
-
-At this point you should be able to access your app at http://app-id.test and see an "Can’t select database" error.
-
-4. Create app's database using wp-cli
-
-```bash
-$ dip wp db create
-```
-
-5. Use wapu to "refresh" your local app from production (or stage)
-
-```bash
-$ dip wapu app:refresh
-```
+1. Within `wp-docker-dev-env` folder execute `$ dip box-deploy APP_ID` and wait for the "box-deploy complete" message
+2. cd into your app directory.
+3. run `$ dip up -d` command and wait for all containers to start.
 
 If everything worked you should have a working local copy of the APP at http://app-id.test.
 
 ## Using the CLI commands:
 
 All common `composer`, `wp` and `wapu` commands should work when prefixed with `dip`
-
     
     $ dip composer update
     $ dip composer require wpackagist-plugin/wordpress-seo
@@ -229,13 +207,6 @@ All common `composer`, `wp` and `wapu` commands should work when prefixed with `
     $ dip wapu list
     $ dip wapu db:update:local
     $ dip wapu app:deploy -e stage --current-branch
-
-
-Additionally you can try the experimental box-deploy command:
-
-    $ dip box-deploy mosaik
-    
-This will clone the repo into the `www` folder, create the `dip.override.yml` file, update the `DB_HOST` constant in `wp-config.php`, create and will pull fresh database from production using WAPU. 
 
 ### Enable ElasticSearch in an app
 

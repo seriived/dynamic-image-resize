@@ -1,21 +1,57 @@
 #!/bin/bash
 
-APPID=$@
+# exit if anything fails
+set -e
+
+APPID=$*
+APP_REPO="git@gitlab.peytz.dk:wp/$APPID.git"
+
 
 # clone app repo
-git clone "git@gitlab.peytz.dk:wp/$APPID.git" && \
-cd $APPID && \
-# (temp) update wp-config.php
-sed "s/	define( 'DB_HOST',     'localhost' );/	define( 'DB_HOST',     getenv('WP_DOCKER_DEV') ? 'mysql.localhost' : 'localhost' );/g" frontend/wp-config.php > /tmp/wp-config.php && \
-cat /tmp/wp-config.php > frontend/wp-config.php && \
-rm -f /tmp/wp-config.php && \
-# (temp) create .dip.override.yml file
-cat <<- DIP > dip.override.yml && \
+if [[ ! -d "$APPID/.git" ]]; then
+  echo "Cloning repository..."
+  git clone "$APP_REPO"
+  echo "✅ repository cloned"
+fi
+
+cd "$APPID"
+
+# update wp-config.php if needed
+
+# update DB_HOST
+sed --regexp-extended "s/(\s*?define\(\s*?['\"]DB_HOST['\"],\s*?)'localhost'(\s*?\);\s*?)/\1getenv('WP_DOCKER_DEV') ? 'mysql.localhost' : 'localhost'\2/gw /tmp/wp-config.php.changes" frontend/wp-config.php > /tmp/wp-config.php
+
+if [ -s /tmp/wp-config.php.changes ]; then
+  cat /tmp/wp-config.php > frontend/wp-config.php
+  echo "✅ wp-config updated"
+fi
+
+rm -f /tmp/wp-config.php /tmp/wp-config.php.changes
+
+# create dip.override.yml file
+if [[ ! -f ./dip.override.yml ]]; then
+  cat <<- DIP > ./dip.override.yml
 
   environment:
     APP_ID: '${APPID}'
 DIP
-composer install --no-plugins && composer update && \
-wp db create && \
-# sync-back from prod
+
+ echo "✅ dip.override.yml created"
+fi
+
+composer install --no-plugins && composer update
+
+# capture both stdout and stderr from $(wp db create)
+. <({ wp_db_create_err=$({ wp_db_create_out=$(wp db create); } 2>&1; declare -p wp_db_create_out >&2); declare -p wp_db_create_err; } 2>&1)
+
+if [[ -n $wp_db_create_out ]]; then
+  echo "✅ $wp_db_create_out"
+elif [[ $wp_db_create_err != *"database exists"* ]]; then
+  echo "Unable to create database: $wp_db_create_err"
+  exit 1
+fi
+
+# sync-back DB from prod
 /opt/wapu/wapu db:update:local
+
+echo "✅ box-deploy complete"
