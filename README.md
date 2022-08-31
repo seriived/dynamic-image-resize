@@ -86,7 +86,19 @@ cd wp-docker-dev-env && git clone git@gitlab.peytz.dk:wp/wapu.git
 chmod +x ./wapu/wapu
 ```
 
-Next you need to create an `docker/.env` file from `docker/.env.example`. You have to update your `GITLAB_TOKEN` and `PCO_USER` (your company initials) env vars.
+### .env-file (important!)
+
+Create a `docker/.env` from `docker/.env.example`. 
+
+[Update your GITLAB_TOKEN](https://peytzco.atlassian.net/wiki/spaces/WORDPRESS/pages/3272212481/SSH+access+and+permissions#Generate-a-new-Gitlab-token) and `PCO_USER` (your company initials) environmental variables.
+
+Example (for fictional user: `abc@peytz.dk`):
+
+```
+PCO_USER=abc
+GITLAB_TOKEN=dka-Tsdkdf9FLLaYpLMX
+```
+
 ### SSH Forwarding on MacOS
 
 When running on MacOS you need to uncomment the last lines that change `HOST_SSH_AUTH_SOCK` and `DOCKER_SSH_AUTH_SOCK` env vars. You need them to have working ssh-forwarding on MacOS.
