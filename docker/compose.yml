@@ -9,6 +9,7 @@ x-web-block: &web-block
     - GITLAB_TOKEN
     - SSH_AUTH_SOCK=${DOCKER_SSH_AUTH_SOCK:-/tmp/ssh-auth.sock}
     - WP_DOCKER_DEV=True
+    - WP_ENVIRONMENT_TYPE=local
   networks:
     - peytzwp
 
