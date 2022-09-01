@@ -2,7 +2,7 @@ version: '3'
 
 x-web-block:
   &web-block
-  image: wp-local-docker:7.4-apache
+  image: wp-local-docker:${PHP_VERSION}-apache
   links:
     - database:mysql.localhost # make our "database" service available on "mysql.localhost" hostname
   environment:
@@ -37,8 +37,7 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        WP_ENVIRONMENT_TYPE: ${WP_ENVIRONMENT_TYPE:-local}
-        # GITLAB_USER_LOGIN: ${GITLAB_USER_LOGIN?:GITLAB_USER_LOGIN missing}
+        phpver: ${PHP_VERSION}
         IMGPROXY_KEY: ${IMGPROXY_KEY:-d39dbcbc278500877f0339b4695568aa24787940cb3183956bc9e4afac94200a0e8e6a691df28af2c656c7a9bf1c8f5cc62a79f26c7646899b9f31359f2a3d33}
         IMGPROXY_SALT: ${IMGPROXY_SALT:-4bb0e133cad35e27b29d3402e12bde5dea2fd584751627ce18b6102a6a236324900bc7ed5aa6c308c0ec4113c4ec50c2b722ac08e6740edf440ac70abd056bac}
         IMGPROXY_URL: ${IMGPROXY_URL:-imgproxy-stage.peytz.dk}

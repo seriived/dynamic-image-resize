@@ -1,5 +1,7 @@
+ARG phpver
+
 FROM composer:1 AS composer
-FROM php:7.4-apache
+FROM php:$phpver-apache
 
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 
