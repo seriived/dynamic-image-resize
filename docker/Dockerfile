@@ -3,6 +3,21 @@ FROM php:7.4-apache
 
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 
+# install and enable mysql - needed by wpcli
+# install less for wp-cli help text
+RUN apt-get update \
+    && apt-get -y install default-mysql-client less \
+			# <tab> auto-completion during SSH sessions
+			bash-completion \
+			#install rsync
+			rsync \
+			#zip stuff - needed for composer
+			zip unzip \
+			# git - needed for composer
+			git \
+			# needed in some make files
+			parallel
+
 # This allows us to easily install php extensions
 # https://github.com/mlocati/docker-php-extension-installer
 ADD https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
@@ -27,22 +42,6 @@ RUN sed -ri -e "s!/var/www/!${APACHE_DOCUMENT_ROOT}!g" /etc/apache2/apache2.conf
 
 # activate rewrites
 RUN a2enmod rewrite
-
-# install and enable mysql - needed by wpcli
-# install less for wp-cli help text
-RUN apt-get update \
-    && apt-get -y install default-mysql-client less \
-	# <tab> auto-completion during SSH sessions
-	bash-completion \
-	#install rsync
-	rsync \
-	#zip stuff - needed for composer
-	zip unzip \
-	# git - needed for composer
-	git \
-	# needed in some make files
-	parallel
-	
 
 # mysql client configs
 COPY ./etc/mysql/conf.d/client.cnf /etc/mysql/conf.d/client.cnf
