@@ -78,13 +78,7 @@ Note for WSL2 users: All that follows implies you are in the WSL2 terminal and n
 
 First of all, make sure your ssh-agent is up and running and you have your ssh key added at all times.
 
-1. Clone this repo to your file system.
-2. cd into the project and clone wapu
-
-```bash
-cd wp-docker-dev-env && git clone git@gitlab.peytz.dk:wp/wapu.git
-chmod +x ./wapu/wapu
-```
+Start by cloning this repo to your file system.
 
 ### .env-file (important!)
 
@@ -159,13 +153,21 @@ Before using the environment for the first time you need to build our base image
 
     $ dip build
     
-This needs to be done once or after applying updates.
+This needs to be done once or after applying updates to dockerfile.
 
+### Provision tooling
+
+Next we need to install some additional tools like wapu, coding-standards and phpcs
+
+    $ dip provision
+
+You can re-run the provision command periodically to keep them up to date.
 ### File structure
 
 At this point you should have the following structure:
 
     wp-docker-dev-env
+    ├── coding-standards
     ├── docker
     │   ├── .env
     │   ├── etc
@@ -208,6 +210,8 @@ All common `composer`, `wp` and `wapu` commands should work when prefixed with `
     $ dip wapu list
     $ dip wapu db:update:local
     $ dip wapu app:deploy -e stage --current-branch
+    $ dip sniff .
+    $ dip sniff fix .
 
 ### Enable ElasticSearch in an app
 
