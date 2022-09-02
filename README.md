@@ -167,6 +167,7 @@ At this point you should have the following structure:
 
     wp-docker-dev-env
     ├── docker
+    │   ├── .env
     │   ├── etc
     │   ├── Dockerfile
     │   ├── compose.mutagen.yml
