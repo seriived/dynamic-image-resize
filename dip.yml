@@ -59,7 +59,7 @@ interaction:
 provision:
   - |- 
     if [ "." = "$DIP_WORK_DIR_REL_PATH" ]; then
-      if [ ! -d "coding-standards" ]; then
+      if [ ! -d "coding-standards/.git" ]; then
         git clone git@gitlab.peytz.dk:wp/coding-standards.git
       else
         echo "Pulling coding-standards updates..."
