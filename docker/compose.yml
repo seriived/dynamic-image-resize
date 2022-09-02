@@ -65,6 +65,7 @@ services:
       - *git-config-volume
       - ../www:/host/www
       - ../wapu:/opt/wapu
+      - ../coding-standards:/opt/coding-standards
       - ./scripts:/tmp/pco-scripts
     working_dir: ${WAPU_PROJECT_PATH}
     

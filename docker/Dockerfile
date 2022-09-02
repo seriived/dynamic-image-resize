@@ -84,8 +84,14 @@ RUN cp "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
 # Place ng.ini into conf.d folder
 COPY ./etc/php/ng.ini "$PHP_INI_DIR/conf.d/ng.ini"
 
-# Setup WAPU executable
-RUN echo 'export PATH="/opt/wapu:$PATH"' >> ~/.bashrc
+# Setup PHPCS & PHPCBF
+RUN export HOME=/root && \
+			composer global require squizlabs/php_codesniffer && \
+			COMPOSER_BIN=$(composer global config --absolute bin-dir) && \
+			COMPOSER_VENDOR=$(composer global config --absolute vendor-dir) && \
+			ln -s "$COMPOSER_BIN/phpcs" /usr/local/bin && \
+			ln -s "$COMPOSER_BIN/phpcbf" /usr/local/bin && \
+			phpcs --config-set installed_paths "/opt/coding-standards,/opt/coding-standards/vendor/wp-coding-standards/wpcs"
 
 # Disable bash history file
 ENV HISTFILE=/dev/null

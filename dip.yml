@@ -40,3 +40,30 @@ interaction:
     environment:
       WAPU_PROJECT_PATH: /host/www
     command: /tmp/pco-scripts/box-deploy.sh
+
+  sniff:
+    service: wapu
+    # default sniff
+    command: phpcs -s --ignore=*/assets/*,*/node_modules/*,*/vendor/*,*/*.js,*/*.css --standard=Peytz-WordPress
+    shell: false
+    subcommands:
+      _composer-install:
+        command: sh -c 'cd /opt/coding-standards && composer install --no-ansi --no-dev --no-interaction --no-progress --optimize-autoloader'
+      i:
+        command: phpcs -psv --ignore=*/assets/*,*/node_modules/*,*/vendor/*,*/*.js,*/*.css --standard=Peytz-WordPress
+      fix:
+        command: phpcbf -ps --ignore=*/assets/*,*/node_modules/*,*/vendor/*,*/*.js,*/*.css --standard=Peytz-WordPress
+      fix-no-ignores:
+        command: phpcbf -ps --standard=Peytz-WordPress
+
+provision:
+  - |- 
+    if [ "." = "$DIP_WORK_DIR_REL_PATH" ]; then
+      if [ ! -d "coding-standards" ]; then
+        git clone git@gitlab.peytz.dk:wp/coding-standards.git
+      else
+        echo "Pulling coding-standards updates..."
+        cd ./coding-standards && git pull origin
+      fi
+    fi
+  - dip sniff _composer-install
