@@ -93,6 +93,9 @@ RUN export HOME=/root && \
 			ln -s "$COMPOSER_BIN/phpcbf" /usr/local/bin && \
 			phpcs --config-set installed_paths "/opt/coding-standards,/opt/coding-standards/vendor/wp-coding-standards/wpcs"
 
+# Setup WAPU executables
+ENV PATH=/opt/wapu:$PATH
+
 # Disable bash history file
 ENV HISTFILE=/dev/null
 
