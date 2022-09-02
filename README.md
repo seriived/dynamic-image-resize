@@ -213,7 +213,7 @@ All common `composer`, `wp` and `wapu` commands should work when prefixed with `
     $ dip sniff .
     $ dip sniff fix .
 
-### Enable ElasticSearch in an app
+## Enable ElasticSearch in an app
 
 If you need ElasticSearch and Kibana in an app you are working on you need to
 add the `COMPOSE_PROFILES` env var to the `dip.override.yml` file in app's so
@@ -235,6 +235,26 @@ if ( getenv('WP_DOCKER_DEV') ) {
 	define( 'EP_HOST', 'http://elasticsearch:9200' );
 }
 ```
+
+## Change PHP version for an APP
+
+You are able to change the default PHP version on a per-app basis. To do that simply add `PHP_VERSION` to the `environment` list in app's `dip.override.yml` file.
+
+```yml
+environment:
+  APP_ID: 'example'
+  PHP_VERSION: 8.1
+```
+
+All recent php versions are supported as long as a docker image exists for it. To ensure the desired version can be used just try to pull the image on the CLI.
+
+```sh
+docker image pull php:8.0.13-apache
+```
+
+If the above command succeeds you should be able to use `8.0.13` for `PHP_VERSION`.
+
+After adding `PHP_VERSION` make sure you run `dip build` once in app's directory to compile the new image. Switching to other apps will effectively restore the default PHP version after a `$ dip up`.
 
 ## Troubleshooting
 
