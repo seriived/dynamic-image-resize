@@ -88,7 +88,7 @@ COPY ./etc/php/ng.ini "$PHP_INI_DIR/conf.d/ng.ini"
 RUN echo 'export PATH="/opt/wapu:$PATH"' >> ~/.bashrc
 
 # Disable bash history file
-RUN echo 'HISTFILE=/dev/null' >> ~/.bashrc
+ENV HISTFILE=/dev/null
 
 # Trust pcotool over SSH
 RUN mkdir -p ~/.ssh
