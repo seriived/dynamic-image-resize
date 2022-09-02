@@ -67,3 +67,12 @@ provision:
       fi
     fi
   - dip sniff _composer-install
+  - |- 
+    if [ "." = "$DIP_WORK_DIR_REL_PATH" ]; then
+      if [ ! -d "wapu/.git" ]; then
+        git clone git@gitlab.peytz.dk:wp/wapu.git
+      else
+        echo "Pulling wapu updates..."
+        cd ./wapu && git pull origin
+      fi
+    fi
