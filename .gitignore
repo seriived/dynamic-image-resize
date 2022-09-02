@@ -1,6 +1,6 @@
 /www/*
 !/www/example
-/wapu/*
+/wapu
 !.gitkeep
 !/docker/compose.local.yml
 /docker/.env
