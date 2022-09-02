@@ -110,7 +110,7 @@ On Linux (not WSL2)/MacOS we can leverage `dnsmasq` with one-off configuration t
 #### dnsmasq on MacOS using brew
 
     brew install dnsmasq
-    sudo cp -v $(brew --prefix dnsmasq)/homebrew.mxcl.dnsmasq.plist /Library LaunchDaemons
+    sudo cp -v $(brew --prefix dnsmasq)/homebrew.mxcl.dnsmasq.plist /Library/LaunchDaemons
     sudo mkdir -vp /etc/resolver
     sudo bash -c 'echo "nameserver 127.0.0.1" > /etc/resolver/test'
     sudo mkdir -p $(brew --prefix)/etc/
