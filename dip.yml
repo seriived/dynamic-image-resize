@@ -70,7 +70,7 @@ provision:
   - |- 
     if [ "." = "$DIP_WORK_DIR_REL_PATH" ]; then
       if [ ! -d "wapu/.git" ]; then
-        git clone git@gitlab.peytz.dk:wp/wapu.git
+        git clone git@gitlab.peytz.dk:wp/wapu.git && chmod +x ./wapu/wapu
       else
         echo "Pulling wapu updates..."
         cd ./wapu && git pull origin
