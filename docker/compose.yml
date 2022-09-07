@@ -195,6 +195,19 @@ services:
     profiles:
       - es
 
+  blackfire:
+    image: blackfire/blackfire:2
+    ports:
+      - 8307
+    environment:
+      # Exposes BLACKFIRE_* environment variables from the host
+      - BLACKFIRE_SERVER_ID
+      - BLACKFIRE_SERVER_TOKEN
+      - BLACKFIRE_CLIENT_ID
+      - BLACKFIRE_CLIENT_TOKEN
+    networks:
+      - peytzwp
+
 volumes:
   wapu:
   wapu-www:
