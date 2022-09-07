@@ -1,6 +1,7 @@
 version: '3'
 
-x-web-block: &web-block
+x-web-block:
+  &web-block
   image: wp-local-docker:7.4-apache
   links:
     - database:mysql.localhost # make our "database" service available on "mysql.localhost" hostname
@@ -14,10 +15,8 @@ x-web-block: &web-block
     - peytzwp
 
 x-volumes:
-  - &ssh-agent-volume
-    ${HOST_SSH_AUTH_SOCK:-$SSH_AUTH_SOCK}:${DOCKER_SSH_AUTH_SOCK:-/tmp/ssh-auth.sock}:ro
-  - &git-config-volume
-    ~/.gitconfig:/etc/gitconfig:ro
+  - &ssh-agent-volume ${HOST_SSH_AUTH_SOCK:-$SSH_AUTH_SOCK}:${DOCKER_SSH_AUTH_SOCK:-/tmp/ssh-auth.sock}:ro
+  - &git-config-volume ~/.gitconfig:/etc/gitconfig:ro
 
 networks:
   peytzwp:
@@ -57,7 +56,7 @@ services:
       # This is the port that traefik should proxy
       - "traefik.http.services.${APP_ID}.loadbalancer.server.port=80"
       # - -entrypoints.web.address=:80
-  
+
   wapu:
     <<: *web-block
     volumes:
@@ -67,12 +66,12 @@ services:
       - ../wapu:/opt/wapu
       - ./scripts:/tmp/pco-scripts
     working_dir: ${WAPU_PROJECT_PATH}
-    
+
   # ------------- Proxy -------------
   reverse-proxy:
     image: traefik:v2.6
     command:
-      - --api.insecure=true 
+      - --api.insecure=true
       - --providers.docker
       - --providers.docker.exposedbydefault=false
     ports:
@@ -115,7 +114,7 @@ services:
     networks:
       - peytzwp
 
-# ------------- REDIS STACK -------------
+  # ------------- REDIS STACK -------------
   # ------------- REDIS -------------
   redis:
     image: 'bitnami/redis:latest'
@@ -131,15 +130,15 @@ services:
     networks:
       - peytzwp
 
-# ------------- REDIS COMMANDER -------------
+  # ------------- REDIS COMMANDER -------------
   redis-commander:
     hostname: redis-commander
     image: rediscommander/redis-commander:latest
     restart: always
     environment:
-    - REDIS_HOSTS=local:redis:6379
+      - REDIS_HOSTS=local:redis:6379
     ports:
-    - "8081:8081"
+      - "8081:8081"
     labels:
       # Not working at the moment. use http://127.0.0.1:8081 instead
       - "traefik.enable=true"
