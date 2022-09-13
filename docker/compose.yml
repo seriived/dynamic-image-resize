@@ -5,6 +5,7 @@ x-web-block:
   image: wp-local-docker:${PHP_VERSION}-apache
   links:
     - database:mysql.localhost # make our "database" service available on "mysql.localhost" hostname
+    - redis:redis.localhost # make our "database" service available on "mysql.localhost" hostname
   environment:
     - PCO_USER
     - GITLAB_TOKEN
@@ -137,17 +138,20 @@ services:
     restart: always
     environment:
       - REDIS_HOSTS=local:redis:6379
-    ports:
-      - "8081:8081"
+      - REDIS_DB=0
+      - PORT=80
+      - ROOT_PATTERN=${APP_ID}:*
     labels:
-      # Not working at the moment. use http://127.0.0.1:8081 instead
       - "traefik.enable=true"
       - "traefik.http.routers.redis-commander.rule=Host(`redis-commander.localhost`)"
-      - "traefik.http.routers.redis-commander.service=redis-commander-svc"
-      - "traefik.http.services.redis-commander-svc.loadbalancer.server.port=8081"
-      # - traefik.port=8081
+      - "traefik.http.services.redis-commander.loadbalancer.server.port=80"
+      - "traefik.docker.network=peytzwp"
     depends_on:
       - redis
+    # we disable the healthcheck because traefik won't register 
+    # the service until the check passes which takes a while
+    healthcheck:
+      disable: true
     networks:
       - peytzwp
 
