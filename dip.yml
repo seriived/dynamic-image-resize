@@ -6,12 +6,16 @@ environment:
   MYSQL_ROOT_PASSWORD: root
   WAPU_PROJECT_PATH: /host/${DIP_WORK_DIR_REL_PATH}
   # prevent "variable is not set" warnings
-  APP_ID: '' 
+  APP_ID: ''
 
 compose:
   project_name: 'wp-dev-env'
   files:
     - ./docker/compose.yml
+    - ./docker/services/compose-database.yml
+    - ./docker/services/compose-redis.yml
+    - ./docker/services/compose-elasticsearch.yml
+    - ./docker/services/compose-blackfire.yml
     - ./docker/compose.$WP_DOCKER_USER_COMPOSE.yml
     - ./docker/compose.$DIP_OS.yml
     - ./docker/compose.local.yml # create this file if you want to test changes
@@ -59,7 +63,7 @@ interaction:
         command: phpcbf -ps --standard=Peytz-WordPress
 
 provision:
-  - |- 
+  - |-
     if [ "." = "$DIP_WORK_DIR_REL_PATH" ]; then
       if [ ! -d "coding-standards/.git" ]; then
         git clone git@gitlab.peytz.dk:wp/coding-standards.git
@@ -69,7 +73,7 @@ provision:
       fi
     fi
   - dip sniff _composer-install
-  - |- 
+  - |-
     if [ "." = "$DIP_WORK_DIR_REL_PATH" ]; then
       if [ ! -d "wapu/.git" ]; then
         git clone git@gitlab.peytz.dk:wp/wapu.git && chmod +x ./wapu/wapu

@@ -1,7 +1,19 @@
 ARG phpver
 
+##################
+# IMAGE: composer
+##################
 FROM composer:1 AS composer
-FROM php:$phpver-apache
+
+##################
+# IMAGE: php
+##################
+FROM php:$phpver-apache AS php
+
+##################
+# IMAGE: php
+##################
+FROM php AS base
 
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 
@@ -37,7 +49,7 @@ RUN chmod +x /usr/local/bin/install-php-extensions && \
 		vips \
 		session \
 		xdebug
-	
+
 RUN version=$(php -r "echo PHP_MAJOR_VERSION.PHP_MINOR_VERSION;") \
     && architecture=$(uname -m) \
     && curl -A "Docker" -o /tmp/blackfire-probe.tar.gz -D - -L -s https://blackfire.io/api/v1/releases/probe/php/linux/$architecture/$version \
@@ -70,25 +82,6 @@ RUN echo "#!/bin/sh\n/usr/local/bin/wp-cli --allow-root \"\$@\"" > /usr/local/bi
 # Remove the default html folder
 RUN rm -rf /var/www/html
 
-# Set args
-ARG GITLAB_USER_LOGIN=''
-ARG IMGPROXY_KEY=''
-ARG IMGPROXY_SALT=''
-ARG IMGPROXY_URL=''
-ARG WP_ENVIRONMENT_TYPE=''
-
-# Set Enviroment variables. use ARG to accept them from the build enviroment (Gitlab pipelines)
-ENV PCO_USER=${GITLAB_USER_LOGIN}
-ENV IMGPROXY_KEY=${IMGPROXY_KEY}
-ENV IMGPROXY_SALT=${IMGPROXY_SALT}
-ENV IMGPROXY_URL=${IMGPROXY_URL}
-ENV WP_ENVIRONMENT_TYPE=${WP_ENVIRONMENT_TYPE}
-ENV GITLAB_TOKEN=${GITLAB_TOKEN}
-ENV SSH_AUTH_SOCK=/run/host-services/ssh-auth.sock
-# ENV GITLAB_TOKEN=${GITLAB_TOKEN}
-# ENV PCO_ENVIRONMENT_NAME=${CI_ENVIRONMENT_NAME}
-# ENV PCO_ENVIRONMENT_URL=${CI_ENVIRONMENT_URL}
-
 # Update Apache Configuration
 # Maybe php.ini-production instead ?
 RUN cp "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
@@ -115,3 +108,27 @@ ENV HISTFILE=/dev/null
 RUN mkdir -p ~/.ssh
 RUN ssh-keyscan -H pcotool01.prod.ng.pco.dk >> ~/.ssh/known_hosts
 RUN ssh-keyscan -H gitlab.peytz.dk >> ~/.ssh/known_hosts
+
+##################
+# IMAGE: devimg
+##################
+FROM base AS devimg
+
+# Set args
+ARG GITLAB_USER_LOGIN=''
+ARG IMGPROXY_KEY=''
+ARG IMGPROXY_SALT=''
+ARG IMGPROXY_URL=''
+ARG WP_ENVIRONMENT_TYPE=''
+
+# Set Enviroment variables. use ARG to accept them from the build enviroment (Gitlab pipelines)
+ENV PCO_USER=${GITLAB_USER_LOGIN}
+ENV IMGPROXY_KEY=${IMGPROXY_KEY}
+ENV IMGPROXY_SALT=${IMGPROXY_SALT}
+ENV IMGPROXY_URL=${IMGPROXY_URL}
+ENV WP_ENVIRONMENT_TYPE=${WP_ENVIRONMENT_TYPE}
+ENV GITLAB_TOKEN=${GITLAB_TOKEN}
+ENV SSH_AUTH_SOCK=/run/host-services/ssh-auth.sock
+# ENV GITLAB_TOKEN=${GITLAB_TOKEN}
+# ENV PCO_ENVIRONMENT_NAME=${CI_ENVIRONMENT_NAME}
+# ENV PCO_ENVIRONMENT_URL=${CI_ENVIRONMENT_URL}
