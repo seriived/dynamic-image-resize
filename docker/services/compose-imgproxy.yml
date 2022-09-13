@@ -1,0 +1,24 @@
+version: '3'
+
+services:
+  # ------------- Imgproxy -------------
+  imgproxy:
+    image: darthsim/imgproxy:latest
+    hostname: imgproxy
+    volumes:
+      - imgproxy-data:/home:cached
+    ports:
+      - 8082:8080
+    healthcheck:
+      test: ["CMD", "imgproxy", "health"]
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.imgproxy.rule=Host(`imgproxy.localhost`)"
+      # - "traefik.http.services.imgproxy.loadbalancer.server.port=8080"
+      - "traefik.http.routers.imgproxy.service=imgproxy-svc"
+      - "traefik.http.services.imgproxy-svc.loadbalancer.server.port=8080"
+      - "traefik.docker.network=peytzwp"
+    networks:
+      - peytzwp
+    profiles:
+      - imgproxy

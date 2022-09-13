@@ -14,6 +14,7 @@ compose:
     - ./docker/services/compose-redis.yml
     - ./docker/services/compose-elasticsearch.yml
     - ./docker/services/compose-blackfire.yml
+    - ./docker/services/compose-imgproxy.yml
     - ./docker/compose.$WP_DOCKER_USER_COMPOSE.yml
     - ./docker/compose.$DIP_OS.yml
     - ./docker/compose.local.yml # create this file if you want to test changes
