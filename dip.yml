@@ -3,6 +3,8 @@ version: '7.3'
 environment:
   MYSQL_ROOT_PASSWORD: root
   WAPU_PROJECT_PATH: /host/${DIP_WORK_DIR_REL_PATH}
+  # prevent "variable is not set" warnings
+  APP_ID: '' 
 
 compose:
   project_name: 'wp-dev-env'
@@ -38,3 +40,39 @@ interaction:
     environment:
       WAPU_PROJECT_PATH: /host/www
     command: /tmp/pco-scripts/box-deploy.sh
+
+  sniff:
+    service: wapu
+    # default sniff
+    command: phpcs -s --ignore=*/assets/*,*/node_modules/*,*/vendor/*,*/*.js,*/*.css --standard=Peytz-WordPress
+    shell: false
+    subcommands:
+      _composer-install:
+        command: sh -c 'cd /opt/coding-standards && composer install --no-ansi --no-dev --no-interaction --no-progress --optimize-autoloader'
+      i:
+        command: phpcs -psv --ignore=*/assets/*,*/node_modules/*,*/vendor/*,*/*.js,*/*.css --standard=Peytz-WordPress
+      fix:
+        command: phpcbf -ps --ignore=*/assets/*,*/node_modules/*,*/vendor/*,*/*.js,*/*.css --standard=Peytz-WordPress
+      fix-no-ignores:
+        command: phpcbf -ps --standard=Peytz-WordPress
+
+provision:
+  - |- 
+    if [ "." = "$DIP_WORK_DIR_REL_PATH" ]; then
+      if [ ! -d "coding-standards/.git" ]; then
+        git clone git@gitlab.peytz.dk:wp/coding-standards.git
+      else
+        echo "Pulling coding-standards updates..."
+        cd ./coding-standards && git pull origin
+      fi
+    fi
+  - dip sniff _composer-install
+  - |- 
+    if [ "." = "$DIP_WORK_DIR_REL_PATH" ]; then
+      if [ ! -d "wapu/.git" ]; then
+        git clone git@gitlab.peytz.dk:wp/wapu.git && chmod +x ./wapu/wapu
+      else
+        echo "Pulling wapu updates..."
+        cd ./wapu && git pull origin
+      fi
+    fi

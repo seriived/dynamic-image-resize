@@ -1,6 +1,7 @@
 /www/*
 !/www/example
-/wapu/*
+/wapu
+/coding-standards
 !.gitkeep
 !/docker/compose.local.yml
 /docker/.env
