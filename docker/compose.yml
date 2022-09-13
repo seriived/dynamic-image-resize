@@ -2,7 +2,7 @@ version: '3'
 
 x-web-block:
   &web-block
-  image: wp-local-docker:${PHP_VERSION}-apache
+  image: wp-local-docker:${PHP_VERSION:-7.4}-apache
   links:
     - database:mysql.localhost # make our "database" service available on "mysql.localhost" hostname
     - redis:redis.localhost # make our "database" service available on "mysql.localhost" hostname
@@ -38,7 +38,7 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        phpver: ${PHP_VERSION}
+        phpver: ${PHP_VERSION:-7.4}
         IMGPROXY_KEY: ${IMGPROXY_KEY:-d39dbcbc278500877f0339b4695568aa24787940cb3183956bc9e4afac94200a0e8e6a691df28af2c656c7a9bf1c8f5cc62a79f26c7646899b9f31359f2a3d33}
         IMGPROXY_SALT: ${IMGPROXY_SALT:-4bb0e133cad35e27b29d3402e12bde5dea2fd584751627ce18b6102a6a236324900bc7ed5aa6c308c0ec4113c4ec50c2b722ac08e6740edf440ac70abd056bac}
         IMGPROXY_URL: ${IMGPROXY_URL:-imgproxy-stage.peytz.dk}

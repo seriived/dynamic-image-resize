@@ -1,8 +1,6 @@
 version: '7.3'
 
 environment:
-  # default php version
-  PHP_VERSION: 7.4
   MYSQL_ROOT_PASSWORD: root
   WAPU_PROJECT_PATH: /host/${DIP_WORK_DIR_REL_PATH}
   # prevent "variable is not set" warnings
