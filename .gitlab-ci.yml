@@ -1,0 +1,11 @@
+include:
+    - project: 'wp/ci-base'
+      file: '/gitlab-ci-template.yml'
+
+
+lint:commit:
+  extends: .lint:commit
+
+release:
+  extends: .release
+  needs: ["lint:commit"]
