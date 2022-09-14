@@ -3,7 +3,7 @@
 /wapu
 /coding-standards
 !.gitkeep
-!/docker/compose.local.yml
+/docker/compose.local.yml
 /docker/.env
 .DS_Store
 .idea

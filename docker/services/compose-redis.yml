@@ -1,0 +1,42 @@
+version: '3'
+
+services:
+  # ------------- REDIS STACK -------------
+  # ------------- REDIS -------------
+  redis:
+    image: 'bitnami/redis:latest'
+    ports:
+      - '6379'
+    environment:
+      - ALLOW_EMPTY_PASSWORD=yes # dont care about pw locally
+      - REDIS_DISABLE_COMMANDS=FLUSHDB,FLUSHALL,CONFIG
+    # let redis act as memcached, so we have a maxlimit of storage usage on our machines, and rotates by "last read unit"
+    command: /opt/bitnami/scripts/redis/run.sh --maxmemory 200mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis-data:/bitnami/redis/data
+    networks:
+      - peytzwp
+
+  # ------------- REDIS COMMANDER -------------
+  redis-commander:
+    hostname: redis-commander
+    image: rediscommander/redis-commander:latest
+    restart: always
+    environment:
+      - REDIS_HOSTS=local:redis:6379
+      - REDIS_DB=0
+      - PORT=80
+      - ROOT_PATTERN=${APP_ID}:*
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.redis-commander.rule=Host(`redis-commander.localhost`)"
+      - "traefik.http.services.redis-commander.loadbalancer.server.port=80"
+      - "traefik.docker.network=peytzwp"
+    depends_on:
+      - redis
+    # we disable the healthcheck because traefik won't register
+    # the service until the check passes which takes a while
+    healthcheck:
+      disable: true
+    networks:
+      - peytzwp
