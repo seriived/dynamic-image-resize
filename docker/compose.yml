@@ -88,6 +88,7 @@ volumes:
   wapu-www:
   mysql-data:
   elasticsearch-data:
+  imgproxy-data:
   redis-data:
     driver: local
   # opensearch-data1:
