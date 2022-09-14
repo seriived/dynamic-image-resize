@@ -93,9 +93,9 @@ PCO_USER=abc
 GITLAB_TOKEN=dka-Tsdkdf9FLLaYpLMX
 ```
 
-### SSH Forwarding on MacOS
+### SSH Forwarding on MacOS (Docker for Mac) and Linux using Docker for Desktop
 
-When running on MacOS you need to uncomment the last lines that change `HOST_SSH_AUTH_SOCK` and `DOCKER_SSH_AUTH_SOCK` env vars. You need them to have working ssh-forwarding on MacOS.
+**Docker for Mac** and **Docker for Desktop in Linux** automatically exposes your ssh-agent in `/run/host-services/ssh-auth.sock` but you need to explicitly enable this behavior by uncommenting those lines in your `.env` file.
 
 ### DNS mapping for `.test` domains
 
