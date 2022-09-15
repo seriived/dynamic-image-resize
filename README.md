@@ -48,7 +48,7 @@ Depending how Ruby is installed on you system (Mac/Linux) you might need to pref
 
 Make sure the `dip` command is available in your Terminal, GIT-bash, etc.
 
-5. [Mutagen](https://mutagen.io/documentation/introduction/installation) and [Mutagen-compose](https://github.com/mutagen-io/mutagen-compose#installation) (optional)
+5. (DEPRECATED) [Mutagen](https://mutagen.io/documentation/introduction/installation) and [Mutagen-compose](https://github.com/mutagen-io/mutagen-compose#installation)
 
 Follow Mutagen's installation instructions.
 
@@ -131,7 +131,7 @@ Managing hosts manually requires you to update hosts file for every app. Example
 
     echo "127.0.0.1 app-id.test" | sudo tee -a /etc/hosts
 
-### Mutagen (optional)
+### (DEPRECATED) Mutagen
 
 If you are using an old intel Mac with MacOS < 12.3 you might benefit from using Mutagen as it offers better performance on the shared volumes and overall less CPU load. MacOS >= 12.3 users should enable **VirtioFS accelerated directory sharing** instead. This can be done in *Docker for Mac > Settings > Experimental features*.
 
