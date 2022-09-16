@@ -197,9 +197,43 @@ The command above should show your key(s). If this is not the case please setup 
 
 If everything worked you should have a working local copy of the APP at http://app-id.test.
 
-## Using the CLI commands:
+## Using the CLI commands
 
-All common `composer`, `wp` and `wapu` commands should work when prefixed with `dip`
+DIP has built-in commands. We will cover only the most used ones. To list all DIP commands use `dip --help` or just `dip`.
+
+```sh
+dip compose
+```
+
+This is a wrapper of `docker compose` (previously `docker-compose`). Think of it as drop-in replacement of `docker compose` within our setup.
+
+Here are some examples you will end up using more frequently:
+
+```sh
+dip compose up -d
+```
+
+Brings up the docker stack for active app.
+
+```sh
+dip compose --profile es up -d
+```
+
+Bring up the docker stack and enables the `es` (ElasticSearch) profile to also fire the ElasticSearch and Kibana services.
+
+```sh
+dip compose down
+```
+
+Shuts down the whole docker stack.
+
+`dip compose up` and `dip compose down` are also available as the shorter `dip up` and `dip down` but you can't use them to provide additional compose flags and options like `--profile` for example.
+
+### DIP Interactions
+
+All common `composer`, `wp`, `wapu` and `make` commands are available as DIP interactions. Use `dip ls` to list all interactions and how they should be used.
+
+Here are some of them:
     
     $ dip composer update
     $ dip composer require wpackagist-plugin/wordpress-seo
@@ -212,6 +246,13 @@ All common `composer`, `wp` and `wapu` commands should work when prefixed with `
     $ dip wapu app:deploy -e stage --current-branch
     $ dip sniff .
     $ dip sniff fix .
+    
+
+```sh
+dip ls
+```
+
+Lists all interactions.
 
 ## Enable ElasticSearch in an app
 
@@ -277,12 +318,29 @@ We rely on `$PWD` shell variable a lot but it could be lost if sudo is used to r
 
 ---
 
+## References
+
+https://github.com/bibendi/dip
+
+https://evilmartians.com/chronicles/ruby-on-whales-docker-for-ruby-rails-development
+
+https://evilmartians.com/chronicles/reusable-development-containers-with-docker-compose-and-dip
+
+https://github.com/bibendi/twinkle.js
+
+https://github.com/bibendi/yt-graphql-react-event-booking-api
+
+https://github.com/lewagon/rails-k8s-demo
+
+https://github.com/bibendi/dip-example-rails
+
+https://github.com/evilmartians/evil_chat
+
+https://github.com/bibendi/schked
+
 ## To-do
 
 Add a **What's included?** to describe all services.
-
-
-Known issues?
 
 ---
 
