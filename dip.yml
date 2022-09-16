@@ -1,3 +1,13 @@
+# Official DIP docs at https://github.com/bibendi/dip
+
+# Example DIP files:
+# https://github.com/bibendi/twinkle.js/blob/master/dip.yml
+# https://github.com/bibendi/yt-graphql-react-event-booking-api/blob/master/dip.yml
+# https://github.com/lewagon/rails-k8s-demo/blob/master/dip.yml
+# https://github.com/bibendi/dip-example-rails/blob/master/dip.yml
+# https://github.com/evilmartians/evil_chat/blob/master/dip.yml
+# https://github.com/bibendi/schked/blob/master/dip.yml
+
 version: '7.3'
 
 environment:
