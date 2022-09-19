@@ -1,3 +1,13 @@
+# Official DIP docs at https://github.com/bibendi/dip
+
+# Example DIP files:
+# https://github.com/bibendi/twinkle.js/blob/master/dip.yml
+# https://github.com/bibendi/yt-graphql-react-event-booking-api/blob/master/dip.yml
+# https://github.com/lewagon/rails-k8s-demo/blob/master/dip.yml
+# https://github.com/bibendi/dip-example-rails/blob/master/dip.yml
+# https://github.com/evilmartians/evil_chat/blob/master/dip.yml
+# https://github.com/bibendi/schked/blob/master/dip.yml
+
 version: '7.3'
 
 environment:
@@ -23,43 +33,102 @@ interaction:
   web:ssh:
     service: web
     command: bash
-
+    description: |+
+      SSH into the web container. 
+        
+        Usage: dip web:ssh
+        
+        You need to be into a www/<app> directory.
+        
   composer:
     service: web
     command: composer
-
+    description: |+
+      Run composer commands.
+      
+        Usage:
+          dip composer update
+          dip composer require wpackagist-plugin/wordpress-seo
+          dip composer outdated 
+        
+        You need to be into a www/<app> directory.
+      
   wp:
     service: web
     command: wp
-
+    description: |+
+      Run WP-CLI commands. 
+      
+      Usage:
+        dip wp --info
+        dip wp option get home
+        dip wp media regenerate
+        
+        You need to be into a www/<app> directory.
+      
   wapu:
     service: wapu
     command: /opt/wapu/wapu
-
+    description: |+
+      Run WAPU commands.
+        
+        Usage:
+          dip wapu app:deploy -e stage --current-branch
+          dip wapu db:update:local
+          dip wapu satis:deploy
+          dip wapu help
+        
+        For all app:* commands you need to be into a www/<app> directory.
+    
   make:
     service: wapu
     command: make
-
+    description: |+
+      Run make target scripts. 
+        
+        Usage:
+          dip make <target>
+        
+        You need to be into a www/<app> directory.
+      
   box-deploy:
     service: wapu
     environment:
       WAPU_PROJECT_PATH: /host/www
     command: /tmp/pco-scripts/box-deploy.sh
-
+    description: |+
+      Run make target scripts.
+        
+        Usage:
+          dip box-deploy <app>
+      
   sniff:
     service: wapu
     # default sniff
     command: phpcs -s --ignore=*/assets/*,*/node_modules/*,*/vendor/*,*/*.js,*/*.css --standard=Peytz-WordPress
     shell: false
+    description: |+
+      Sniff using Peytz-WordPress standard.
+      
+        Usage:
+          dip sniff .
+          dip sniff frontend/wp-content/themes
+      
+        You need to be into a www/<app> directory.
+        
     subcommands:
-      _composer-install:
-        command: sh -c 'cd /opt/coding-standards && composer install --no-ansi --no-dev --no-interaction --no-progress --optimize-autoloader'
       i:
         command: phpcs -psv --ignore=*/assets/*,*/node_modules/*,*/vendor/*,*/*.js,*/*.css --standard=Peytz-WordPress
+        description: Sniff while displaying processed files and progress
       fix:
         command: phpcbf -ps --ignore=*/assets/*,*/node_modules/*,*/vendor/*,*/*.js,*/*.css --standard=Peytz-WordPress
+        description: Fix all fixable phpcs problems. Note that not all issues can be auto-fixed.
       fix-no-ignores:
         command: phpcbf -ps --standard=Peytz-WordPress
+        description: Fix all fixable phpcs problems in all files. Note that not all issues can be auto-fixed.
+      _composer-install:
+        command: sh -c 'cd /opt/coding-standards && composer install --no-ansi --no-dev --no-interaction --no-progress --optimize-autoloader'
+        description: Installs composer dependencies. It's run during "dip provision".
 
 provision:
   - |-
