@@ -48,7 +48,9 @@ RUN chmod +x /usr/local/bin/install-php-extensions && \
 		pcntl \
 		vips \
 		session \
-		xdebug
+		xdebug \
+		exif \
+		intl
 
 RUN version=$(php -r "echo PHP_MAJOR_VERSION.PHP_MINOR_VERSION;") \
     && architecture=$(uname -m) \
