@@ -10,8 +10,12 @@ x-web-block:
     - PCO_USER
     - GITLAB_TOKEN
     - SSH_AUTH_SOCK=${DOCKER_SSH_AUTH_SOCK:-/tmp/ssh-auth.sock}
+    - ENVIRONMENT_PROVIDER=docker
     - WP_DOCKER_DEV=True
     - WP_ENVIRONMENT_TYPE=local
+    - DB_HOST=mysql.localhost
+    - DB_USER=root
+    - DB_PASSWORD=${MYSQL_ROOT_PASSWORD}
   networks:
     - peytzwp
 

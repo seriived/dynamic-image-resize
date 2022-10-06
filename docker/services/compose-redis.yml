@@ -16,6 +16,8 @@ services:
       - redis-data:/bitnami/redis/data
     networks:
       - peytzwp
+    profiles:
+      - redis
 
   # ------------- REDIS COMMANDER -------------
   redis-commander:
@@ -40,3 +42,5 @@ services:
       disable: true
     networks:
       - peytzwp
+    profiles:
+      - redis
