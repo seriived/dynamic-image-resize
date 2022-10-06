@@ -5,7 +5,6 @@ x-web-block:
   image: wp-local-docker:${PHP_VERSION:-7.4}-apache
   links:
     - database:mysql.localhost # make our "database" service available on "mysql.localhost" hostname
-    - redis:redis.localhost # make our "database" service available on "mysql.localhost" hostname
   environment:
     - PCO_USER
     - GITLAB_TOKEN
