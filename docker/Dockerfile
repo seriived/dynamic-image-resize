@@ -62,6 +62,7 @@ RUN version=$(php -r "echo PHP_MAJOR_VERSION.PHP_MINOR_VERSION;") \
     && rm -rf /tmp/blackfire /tmp/blackfire-probe.tar.gz
 
 # Set root to /frontend, to avoid changing all apps
+RUN mkdir -p /var/www/frontend
 ENV APACHE_DOCUMENT_ROOT /var/www/frontend
 RUN sed -ri -e "s!/var/www/html!${APACHE_DOCUMENT_ROOT}!g" /etc/apache2/sites-available/*.conf
 RUN sed -ri -e "s!/var/www/!${APACHE_DOCUMENT_ROOT}!g" /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
@@ -107,9 +108,16 @@ ENV PATH=/opt/wapu:$PATH
 ENV HISTFILE=/dev/null
 
 # Trust pcotool over SSH
-RUN mkdir -p ~/.ssh
-RUN ssh-keyscan -H pcotool01.prod.ng.pco.dk >> ~/.ssh/known_hosts
-RUN ssh-keyscan -H gitlab.peytz.dk >> ~/.ssh/known_hosts
+RUN mkdir -p /root/.ssh
+RUN mkdir -p /root/.ssh
+RUN echo "${SSH_PRIVATE_KEY}" > /root/.ssh/id_rsa
+RUN chmod 600 /root/.ssh/id_rsa
+RUN #chmod 644 /root/.ssh/id_rsa.pub
+
+RUN ssh-keyscan -H gitlab.peytz.dk >> /root/.ssh/known_hosts
+RUN ssh-keyscan -H pcotool01.prod.ng.pco.dk >> /root/.ssh/known_hosts
+
+
 
 ##################
 # IMAGE: devimg
@@ -134,3 +142,16 @@ ENV SSH_AUTH_SOCK=/run/host-services/ssh-auth.sock
 # ENV GITLAB_TOKEN=${GITLAB_TOKEN}
 # ENV PCO_ENVIRONMENT_NAME=${CI_ENVIRONMENT_NAME}
 # ENV PCO_ENVIRONMENT_URL=${CI_ENVIRONMENT_URL}
+
+COPY .ssh/id_rsa* /root/.ssh/
+COPY .ssh/id_rsa.pub /root/.ssh/
+RUN if [ -f /root/.ssh/id_rsa ] ;\
+		then chmod 600 /root/.ssh/id_rsa \
+		&& echo \
+			"Host *\n \
+			AddKeysToAgent yes\n \
+			IdentityFile /root/.ssh/id_rsa\n \
+			ForwardAgent yes\n" > /root/.ssh/ssh_config; \
+	fi
+
+# RUN git clone git@gitlab.peytz.dk:wp/ci-base.git
