@@ -22,7 +22,10 @@
       {
         "gitlabUrl": "https://gitlab.peytz.dk/",
         "assets": [
-        { "path": "docs/CHANGELOG.md", "label": "Changelog" }
+          {
+            "path": "docs/CHANGELOG.md",
+            "label": "Changelog"
+          }
         ]
       }
     ],
