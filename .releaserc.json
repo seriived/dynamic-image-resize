@@ -22,7 +22,7 @@
       {
         "gitlabUrl": "https://gitlab.peytz.dk/",
         "assets": [
-        { "path": "CHANGELOG.md", "label": "Changelog" }
+        { "path": "docs/CHANGELOG.md", "label": "Changelog" }
         ]
       }
     ],
@@ -41,7 +41,7 @@
     [
       "@semantic-release/git",
       {
-        "assets": ["CHANGELOG.md"],
+        "assets": ["docs/CHANGELOG.md"],
         "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
       }
     ]
