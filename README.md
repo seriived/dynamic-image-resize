@@ -214,7 +214,10 @@ wp-docker-dev-env
 Ensure your SSH agent has started and that your key is added.
 
 ```bash
-ssh-add -l     # Should show your keys. If not, then run:   ssh-add
+ssh-add         
+# You can check if you've already done it with the command: 
+# ssh-add -l       
+# ... It outputs your added keys.
 ```
 
 ### Get a project (box-deploy)
