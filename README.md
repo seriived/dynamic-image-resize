@@ -224,7 +224,7 @@ ssh-add
 
 For this box-deploy, we'll use `mosaik`, which by default is a good project to play with.
 
-#### Run `box-deploy` for wp-docker
+#### Pull files, DB and everything for a project (`box-deploy`)
 
 In the root of this project, execute this command: 
 
@@ -234,12 +234,12 @@ dip box-deploy mosaik
 
 and wait for the "box-deploy complete" message
 
-#### Run `box-deploy` for the project
+#### Spin up Docker-containers for the project (`dip up -d`)
 
 Run these commands one after the other.
 
 ```
-cd www/mosaik        # Assuming that you're in the root of the project, before doing this
+cd www/mosaik        
 dip up -d
 ```
 
