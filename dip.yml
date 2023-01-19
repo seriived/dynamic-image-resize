@@ -102,6 +102,15 @@ interaction:
         Usage:
           dip box-deploy <app>
       
+  pco:
+    service: wapu
+    command: ssh -q deploy@pcotool01.prod.ng.pco.dk pco 
+    description: |+
+      Run PCO commands inside docker
+        
+        Usage:
+          dip pco <options>
+      
   sniff:
     service: wapu
     # default sniff
