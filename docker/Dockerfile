@@ -3,7 +3,7 @@ ARG phpver
 ##################
 # IMAGE: composer
 ##################
-FROM composer:1 AS composer
+FROM composer:2 AS composer
 
 ##################
 # IMAGE: php
