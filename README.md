@@ -32,6 +32,7 @@ You can easily install Ruby (if it's not already) using your distribution's pack
 
 ```
 ## On Ubuntu, Debian
+sudo apt-get update
 sudo apt install ruby-full
 
 ## CentOS, Fedora, RHEL
