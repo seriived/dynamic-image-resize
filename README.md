@@ -94,7 +94,7 @@ Make sure [your ssh-agent is up and running](https://stackoverflow.com/questions
 There is no requirement to where you put this. So just clone it to a place that makes sense in your local setup.
 
 ```
-cd /the/directory/where/you/want/this/to/be
+cd /the/directory/where/you/want/this/to/be (unless windows/wsl, then it should be wsl user-folder, eg cd ~ )
 git clone git@gitlab.peytz.dk:wp/toolbox/wp-docker-dev-env.git
 ```
 
