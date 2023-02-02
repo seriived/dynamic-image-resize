@@ -1,0 +1,32 @@
+
+# PCO tool
+alias pco='ssh -q deploy@pcotool01.prod.ng.pco.dk pco $@'
+
+# Navigation
+alias ..='cd ..'
+alias www='cd ~/wp-docker-dev-env/www/';
+alias ww='cd ~/wp-docker-dev-env/www/';
+
+# Git
+alias gc='function __ci() { git commit -m "$@"; unset -f __ci; }; __ci'
+alias gcp='git status && git add --a && function __ci() { git commit -m "$@"; push; unset -f __ci; }; __ci'
+alias pull='git pull origin master'
+
+alias push='git push origin $(git rev-parse --abbrev-ref HEAD)'
+alias grm='git rm -r --cached '
+
+alias gclean='git checkout master && pull && git remote update origin --prune && git branch --merged master | grep -v master | xargs git branch -d'
+
+# Docker
+function apptohost() {
+	if [[ $# -eq 0 ]] ; then
+		echo 'No appname given'
+		exit 1
+	fi
+	echo -e -n "\n127.0.0.1 $1.test" | sudo tee -a /mnt/c/Windows/System32/drivers/etc/hosts
+}
+
+
+
+# Bash Commands
+alias source-profile="source $HOME/.profile";

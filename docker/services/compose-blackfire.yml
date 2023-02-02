@@ -1,5 +1,5 @@
 version: '3'
-
+# https://blackfire.io/docs/up-and-running/docker
 services:
   # ------------- BLACKFIRE -------------
   blackfire:
@@ -8,10 +8,12 @@ services:
       - 8307
     environment:
       # Exposes BLACKFIRE_* environment variables from the host
-      - BLACKFIRE_SERVER_ID
-      - BLACKFIRE_SERVER_TOKEN
-      - BLACKFIRE_CLIENT_ID
-      - BLACKFIRE_CLIENT_TOKEN
+        BLACKFIRE_SERVER_ID: ~
+        BLACKFIRE_SERVER_TOKEN: ~
+        BLACKFIRE_CLIENT_ID: ~
+        BLACKFIRE_CLIENT_TOKEN: ~
+        # BLACKFIRE_LOG_LEVEL: 4
+        BLACKFIRE_DISABLE_LEGACY_PORT:
     networks:
       - peytzwp
     profiles:

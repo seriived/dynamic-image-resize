@@ -50,7 +50,13 @@ RUN chmod +x /usr/local/bin/install-php-extensions && \
 		session \
 		xdebug \
 		exif \
-		intl
+		intl \
+		opcache
+
+
+# Copy the opcache.ini into your Docker image
+COPY ./etc/php/opcache.ini "$PHP_INI_DIR/conf.d/opcache.ini"
+
 
 RUN version=$(php -r "echo PHP_MAJOR_VERSION.PHP_MINOR_VERSION;") \
     && architecture=$(uname -m) \
