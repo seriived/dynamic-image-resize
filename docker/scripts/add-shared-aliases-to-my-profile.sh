@@ -1,6 +1,5 @@
 #!/bin/sh
 touch $HOME/.profile
-touch .test
 
 grep -qxF '#wp-docker-dev-env-start' $HOME/.profile || sed -i '1s/^/#wp-docker-dev-env-start\n #wp-docker-dev-env-end\n/' $HOME/.profile
 
@@ -12,5 +11,4 @@ if [ -e $HOME/wp-docker-dev-env/.shared_bash_aliases ]; then\
 fi \
 #wp-docker-dev-env-end' $HOME/.profile
 
-source $HOME/wp-docker-dev-env/.shared_bash_aliases
-source $HOME/.profile
+echo "manually run: $ source $HOME/wp-docker-dev-env/.shared_bash_aliases"
