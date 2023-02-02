@@ -1,4 +1,4 @@
-ARG phpver
+ARG PHP_VERSION=7.4
 
 ##################
 # IMAGE: composer
@@ -8,7 +8,7 @@ FROM composer:2 AS composer
 ##################
 # IMAGE: php
 ##################
-FROM php:$phpver-apache AS php
+FROM php:$PHP_VERSION-apache AS php
 
 ##################
 # IMAGE: php
