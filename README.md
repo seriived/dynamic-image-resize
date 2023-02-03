@@ -294,8 +294,8 @@ so it looks like this:
 
 ```yml
 environment:
-  APP_ID: 'theappid'
-  COMPOSE_PROFILES: 'es'
+  APP_ID: '<appname>'
+  COMPOSE_PROFILES: 'es' # for multiple use commaseperated list without spaces. 'es,redis,imgproxy,blackfire'
 ```
 
 You need to do `dip up` for this to take effect.  
