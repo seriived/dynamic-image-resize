@@ -34,63 +34,63 @@ interaction:
     service: web
     command: bash
     description: |+
-      SSH into the web container. 
-        
+      SSH into the web container.
+
         Usage: dip web:ssh
-        
+
         You need to be into a www/<app> directory.
-        
+
   composer:
     service: web
     command: composer
     description: |+
       Run composer commands.
-      
+
         Usage:
           dip composer update
           dip composer require wpackagist-plugin/wordpress-seo
-          dip composer outdated 
-        
+          dip composer outdated
+
         You need to be into a www/<app> directory.
-      
+
   wp:
     service: web
     command: wp
     description: |+
-      Run WP-CLI commands. 
-      
+      Run WP-CLI commands.
+
       Usage:
         dip wp --info
         dip wp option get home
         dip wp media regenerate
-        
+
         You need to be into a www/<app> directory.
-      
+
   wapu:
     service: wapu
     command: /opt/wapu/wapu
     description: |+
       Run WAPU commands.
-        
+
         Usage:
           dip wapu app:deploy -e stage --current-branch
           dip wapu db:update:local
           dip wapu satis:deploy
           dip wapu help
-        
+
         For all app:* commands you need to be into a www/<app> directory.
-    
+
   make:
     service: wapu
     command: make
     description: |+
-      Run make target scripts. 
-        
+      Run make target scripts.
+
         Usage:
           dip make <target>
-        
+
         You need to be into a www/<app> directory.
-      
+
   box-deploy:
     service: wapu
     environment:
@@ -98,19 +98,19 @@ interaction:
     command: /tmp/pco-scripts/box-deploy.sh
     description: |+
       Run make target scripts.
-        
+
         Usage:
           dip box-deploy <app>
-      
+
   pco:
     service: wapu
-    command: ssh -q deploy@pcotool01.prod.ng.pco.dk pco 
+    command: ssh -q deploy@pcotool01.prod.ng.pco.dk pco
     description: |+
       Run PCO commands inside docker
-        
+
         Usage:
           dip pco <options>
-      
+
   sniff:
     service: wapu
     # default sniff
@@ -118,13 +118,13 @@ interaction:
     shell: false
     description: |+
       Sniff using Peytz-WordPress standard.
-      
+
         Usage:
           dip sniff .
           dip sniff frontend/wp-content/themes
-      
+
         You need to be into a www/<app> directory.
-        
+
     subcommands:
       i:
         command: phpcs -psv --ignore=*/assets/*,*/node_modules/*,*/vendor/*,*/*.js,*/*.css --standard=Peytz-WordPress
