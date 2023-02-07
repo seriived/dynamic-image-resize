@@ -11,7 +11,11 @@ FROM composer:2 AS composer
 # IMAGE: php
 ##################
 FROM php:$PHP_VERSION-apache AS php
+<<<<<<< HEAD
 # ARG PHPVER
+=======
+
+>>>>>>> cf51202cf0e331d1e98888805825b199326783cf
 ##################
 # IMAGE: php
 ##################
