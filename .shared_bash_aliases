@@ -9,7 +9,10 @@ alias ww='cd ~/wp-docker-dev-env/www/';
 
 # Git
 alias gc='function __ci() { git commit -m "$@"; unset -f __ci; }; __ci'
-alias gcp='git status && git add --a && function __ci() { git commit -m "$@"; push; unset -f __ci; }; __ci'
+alias gcpquick='git status && git add --a && function __ci() { git commit -m "$@"; push; unset -f __ci; }; __ci'
+
+alias gcp='git status && git add --a && function __ci() { git commit $@; push; unset -f __ci; }; __ci'
+
 alias pull='git pull origin master'
 
 alias push='git push origin $(git rev-parse --abbrev-ref HEAD)'

@@ -40,6 +40,9 @@ services:
       - *ssh-agent-volume
       - *git-config-volume
       - "${PWD}:/var/www"
+      # - type: volume
+      #   source: "${PWD}"
+      #   target: /host/www
     working_dir: /var/www/
     build:
       context: .
