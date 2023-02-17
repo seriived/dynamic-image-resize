@@ -30,7 +30,19 @@ RUN apt-get update \
 			# git - needed for composer
 			git \
 			# needed in some make files
-			parallel
+			parallel \
+			# image tools
+			# needed by some of our image optimization plugins (i.e. ewww-image-optimizer).
+			# image tools 1
+			gifsicle \
+			# image tools 2
+			graphicsmagick \
+			# image tools 3
+			libjpeg-turbo-progs \
+			# image tools 4
+			optipng \
+			# image tools 5
+			webp
 
 # This allows us to easily install php extensions
 # https://github.com/mlocati/docker-php-extension-installer
