@@ -3,7 +3,7 @@ ARG phpver
 ##################
 # IMAGE: composer
 ##################
-FROM composer:1 AS composer
+FROM composer:2 AS composer
 
 ##################
 # IMAGE: php
@@ -50,7 +50,9 @@ RUN chmod +x /usr/local/bin/install-php-extensions && \
 		session \
 		xdebug \
 		exif \
-		intl
+		intl \
+		exif \
+		libxslt
 
 RUN version=$(php -r "echo PHP_MAJOR_VERSION.PHP_MINOR_VERSION;") \
     && architecture=$(uname -m) \
