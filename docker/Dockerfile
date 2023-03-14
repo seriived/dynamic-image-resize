@@ -3,7 +3,7 @@ ARG phpver
 ##################
 # IMAGE: composer
 ##################
-FROM composer:2 AS composer
+FROM composer:1 AS composer
 
 ##################
 # IMAGE: php
@@ -38,6 +38,8 @@ ADD https://github.com/mlocati/docker-php-extension-installer/releases/latest/do
 
 RUN chmod +x /usr/local/bin/install-php-extensions && \
     install-php-extensions \
+		# this is required on sproget
+		xsl \
 		gd \
 		imagick \
 		mysqli \
@@ -50,9 +52,7 @@ RUN chmod +x /usr/local/bin/install-php-extensions && \
 		session \
 		xdebug \
 		exif \
-		intl \
-		exif \
-		libxslt
+		intl
 
 RUN version=$(php -r "echo PHP_MAJOR_VERSION.PHP_MINOR_VERSION;") \
     && architecture=$(uname -m) \
