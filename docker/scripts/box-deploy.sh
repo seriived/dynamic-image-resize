@@ -39,6 +39,15 @@ DIP
  echo "✅ dip.override.yml created"
 fi
 
+# Create wp-content/uploads folder if it not exists
+if [[ ! -d "frontend/wp-content/uploads" ]]; then
+  echo "Creating uploads folder."
+  pwd;
+  mkdir frontend/wp-content/uploads
+  echo "✅ uploads folder created"
+fi
+
+
 composer install --no-plugins && composer update
 
 # capture both stdout and stderr from $(wp db create)
