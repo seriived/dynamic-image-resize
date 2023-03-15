@@ -94,6 +94,7 @@ interaction:
   box-deploy:
     service: wapu
     environment:
+      # PHP_VERSION: "8.1"
       WAPU_PROJECT_PATH: /host/www
     command: /tmp/pco-scripts/box-deploy.sh
     description: |+
@@ -113,6 +114,8 @@ interaction:
 
   sniff:
     service: wapu
+    environment:
+      PHP_VERSION: "7.4"
     # default sniff
     command: phpcs -s --ignore=*/assets/*,*/node_modules/*,*/vendor/*,*/*.js,*/*.css --standard=Peytz-WordPress
     shell: false
