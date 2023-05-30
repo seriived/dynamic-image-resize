@@ -119,16 +119,12 @@ interaction:
       phpcs -sp --standard=Peytz-Wordpress
       --extensions=php
       --ignore="*/assets/*,*/node_modules/*,*/vendor/*,*/tests/*,*/*.js,*/*.css"
-      --report-full
-      --report-junit=phpcs-report-files.xml
     description: |
       Sniff using Peytz-WordPress standard.
 
       Usage:
         dip sniff .
         dip sniff frontend/wp-content/themes
-
-      You need to be into a www/<app> directory.
 
     subcommands:
       i:
