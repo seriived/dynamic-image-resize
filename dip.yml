@@ -137,7 +137,7 @@ interaction:
         command: phpcbf -ps --standard=Peytz-WordPress
         description: Fix all fixable phpcs problems in all files. Note that not all issues can be auto-fixed.
       _composer-install:
-        command: sh -c 'cd /opt/coding-standards && composer install --no-ansi --no-dev --no-interaction --no-progress --optimize-autoloader'
+        command: sh -c 'cd coding-standards && composer install --no-ansi --no-dev --no-interaction --no-progress --optimize-autoloader'
         description: Installs composer dependencies. It's run during "dip provision".
 
 
