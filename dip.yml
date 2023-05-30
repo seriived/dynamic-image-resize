@@ -119,16 +119,12 @@ interaction:
       phpcs -sp --standard=Peytz-Wordpress
       --extensions=php
       --ignore="*/assets/*,*/node_modules/*,*/vendor/*,*/tests/*,*/*.js,*/*.css"
-      --report-full
-      --report-junit=phpcs-report-files.xml
     description: |
       Sniff using Peytz-WordPress standard.
 
       Usage:
         dip sniff .
         dip sniff frontend/wp-content/themes
-
-      You need to be into a www/<app> directory.
 
     subcommands:
       i:
@@ -141,7 +137,7 @@ interaction:
         command: phpcbf -ps --standard=Peytz-WordPress
         description: Fix all fixable phpcs problems in all files. Note that not all issues can be auto-fixed.
       _composer-install:
-        command: sh -c 'cd /opt/coding-standards && composer install --no-ansi --no-dev --no-interaction --no-progress --optimize-autoloader'
+        command: sh -c 'cd coding-standards && composer install --no-ansi --no-dev --no-interaction --no-progress --optimize-autoloader'
         description: Installs composer dependencies. It's run during "dip provision".
 
 
