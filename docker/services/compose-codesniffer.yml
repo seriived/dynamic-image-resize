@@ -1,0 +1,11 @@
+version: '3'
+
+services:
+  #------------- CODESNIFFER -------------
+  codesniffer:
+    image: harbor.peytz.dk/wp-php/tools/phpcs:latest
+    environment:
+      PHP_VERSION: "8.1"
+    volumes:
+          - "${PWD}:/var/www"
+    working_dir: /var/www/

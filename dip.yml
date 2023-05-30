@@ -25,6 +25,7 @@ compose:
     - ./docker/services/compose-elasticsearch.yml
     - ./docker/services/compose-blackfire.yml
     - ./docker/services/compose-imgproxy.yml
+    - ./docker/services/compose-codesniffer.yml
     - ./docker/compose.$WP_DOCKER_USER_COMPOSE.yml
     - ./docker/compose.$DIP_OS.yml
     - ./docker/compose.local.yml # create this file if you want to test changes
@@ -113,20 +114,17 @@ interaction:
           dip pco <options>
 
   sniff:
-    service: wapu
-    environment:
-      PHP_VERSION: "7.4"
-    # default sniff
-    command: phpcs -s --ignore=*/assets/*,*/node_modules/*,*/vendor/*,*/*.js,*/*.css --standard=Peytz-WordPress
-    shell: false
-    description: |+
+    service: codesniffer
+    command: >
+      phpcs -sp --standard=Peytz-Wordpress
+      --extensions=php
+      --ignore="*/assets/*,*/node_modules/*,*/vendor/*,*/tests/*,*/*.js,*/*.css"
+    description: |
       Sniff using Peytz-WordPress standard.
 
-        Usage:
-          dip sniff .
-          dip sniff frontend/wp-content/themes
-
-        You need to be into a www/<app> directory.
+      Usage:
+        dip sniff .
+        dip sniff frontend/wp-content/themes
 
     subcommands:
       i:
@@ -141,6 +139,7 @@ interaction:
       _composer-install:
         command: sh -c 'cd /opt/coding-standards && composer install --no-ansi --no-dev --no-interaction --no-progress --optimize-autoloader'
         description: Installs composer dependencies. It's run during "dip provision".
+
 
 provision:
   - |-
