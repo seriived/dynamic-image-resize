@@ -87,7 +87,7 @@ RUN sed -ri -e "s!/var/www/html!${APACHE_DOCUMENT_ROOT}!g" /etc/apache2/sites-av
 RUN sed -ri -e "s!/var/www/!${APACHE_DOCUMENT_ROOT}!g" /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
 
 # activate rewrites
-RUN a2enmod rewrite
+RUN a2enmod rewrite expires deflate setenvif headers filter
 
 # mysql client configs
 COPY ./etc/mysql/conf.d/client.cnf /etc/mysql/conf.d/client.cnf
