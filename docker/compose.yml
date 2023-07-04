@@ -4,6 +4,7 @@ x-web-block:
   &web-block
   image: wp-local-docker:${PHP_VERSION:-7.4}-apache
   build:
+    context: .
     dockerfile: Dockerfile
   links:
     - database:mysql.localhost # make our "database" service available on "mysql.localhost" hostname
