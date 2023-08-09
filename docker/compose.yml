@@ -2,7 +2,7 @@ version: '3'
 
 x-web-block:
   &web-block
-  image: wp-local-docker:${PHP_VERSION:-7.4}-apache
+  image: wp-local-docker:${PHP_VERSION:-8.1}-apache
   build:
     context: .
     dockerfile: Dockerfile
