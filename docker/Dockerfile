@@ -43,6 +43,8 @@ RUN apt-get update \
 			optipng \
 			# image tools 5
 			webp \
+			# Downloads in wapu
+			wget \
 			# stream editor update
 			sed
 
