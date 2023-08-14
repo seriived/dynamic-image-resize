@@ -21,13 +21,30 @@ alias grm='git rm -r --cached '
 alias gclean='git checkout master && pull && git remote update origin --prune && git branch --merged master | grep -v master | xargs git branch -d'
 
 # Docker
+#!/bin/bash
+
 function apptohost() {
-	if [[ $# -eq 0 ]] ; then
-		echo 'No appname given'
-		exit 1
-	fi
-	echo -e -n "\n127.0.0.1 $1.test" | sudo tee -a /mnt/c/Windows/System32/drivers/etc/hosts
+    if [[ $# -eq 0 ]] ; then
+        echo 'No appname given'
+        exit 1
+    fi
+
+	green_checkmark='\033[0;32m\xE2\x9C\x94\033[0m'
+
+    line="127.0.0.1 $1.test"
+    host_file="/mnt/c/Windows/System32/drivers/etc/hosts"
+
+    if [ -f "$host_file" ]; then
+        if ! grep -qF "$line" "$host_file"; then
+            echo -e "$line" | sudo tee -a "$host_file" >/dev/null
+              echo -e "$green_checkmark added $line to the host file."
+        else
+           echo -e "$green_checkmark The line $line already exists in the host file."
+        fi
+    fi
 }
+
+
 
 
 

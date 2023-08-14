@@ -42,7 +42,9 @@ RUN apt-get update \
 			# image tools 4
 			optipng \
 			# image tools 5
-			webp
+			webp \
+			# Downloads in wapu
+			wget
 
 # This allows us to easily install php extensions
 # https://github.com/mlocati/docker-php-extension-installer
