@@ -44,7 +44,9 @@ RUN apt-get update \
 			# image tools 5
 			webp \
 			# Downloads in wapu
-			wget
+			wget \
+			# stream editor update
+			sed
 
 # This allows us to easily install php extensions
 # https://github.com/mlocati/docker-php-extension-installer
