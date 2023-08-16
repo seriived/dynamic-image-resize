@@ -43,7 +43,7 @@ fi
 if [[ ! -d "frontend/wp-content/uploads" ]]; then
   echo "Creating uploads folder."
   pwd;
-  mkdir frontend/wp-content/uploads
+  mkdir -p frontend/wp-content/uploads
   echo "✅ uploads folder created"
 fi
 
