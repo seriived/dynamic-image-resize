@@ -48,7 +48,7 @@ if [[ ! -d "frontend/wp-content/uploads" ]]; then
 fi
 
 
-composer install --no-plugins && composer update
+composer update
 
 # capture both stdout and stderr from $(wp db create)
 . <({ wp_db_create_err=$({ wp_db_create_out=$(wp db create); } 2>&1; declare -p wp_db_create_out >&2); declare -p wp_db_create_err; } 2>&1)
