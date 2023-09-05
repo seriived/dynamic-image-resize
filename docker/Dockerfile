@@ -1,4 +1,4 @@
-ARG PHP_VERSION=7.4
+ARG PHP_VERSION=8.1
 
 ##################
 # IMAGE: composer
@@ -135,6 +135,7 @@ ENV HISTFILE=/dev/null
 
 # Trust pcotool over SSH
 RUN mkdir -p ~/.ssh
+RUN echo "Host *.webhosting.be\n\tStrictHostKeyChecking accept-new\n" >> /root/.ssh/config
 RUN ssh-keyscan -H pcotool01.prod.ng.pco.dk >> ~/.ssh/known_hosts
 RUN ssh-keyscan -H gitlab.peytz.dk >> ~/.ssh/known_hosts
 
