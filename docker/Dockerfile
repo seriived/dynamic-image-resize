@@ -46,7 +46,9 @@ RUN apt-get update \
 			# Downloads in wapu
 			wget \
 			# stream editor update
-			sed
+			sed \
+			# yaml
+			libyaml-dev
 
 # This allows us to easily install php extensions
 # https://github.com/mlocati/docker-php-extension-installer
@@ -69,7 +71,8 @@ RUN chmod +x /usr/local/bin/install-php-extensions && \
 		xdebug \
 		exif \
 		intl \
-		opcache
+		opcache \
+		yaml
 
 
 # Copy the opcache.ini into your Docker image
