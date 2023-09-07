@@ -48,7 +48,9 @@ RUN apt-get update \
 			# stream editor update
 			sed \
 			# yaml
-			libyaml-dev
+			libyaml-dev \
+			# see file progress https://manpages.ubuntu.com/manpages/focal/man1/pv.1.html
+			pv
 
 # This allows us to easily install php extensions
 # https://github.com/mlocati/docker-php-extension-installer
