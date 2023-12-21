@@ -81,14 +81,14 @@ RUN chmod +x /usr/local/bin/install-php-extensions && \
 COPY ./etc/php/opcache.ini "$PHP_INI_DIR/conf.d/opcache.ini"
 
 
-RUN version=$(php -r "echo PHP_MAJOR_VERSION.PHP_MINOR_VERSION;") \
-    && architecture=$(uname -m) \
-    && curl -A "Docker" -o /tmp/blackfire-probe.tar.gz -D - -L -s https://blackfire.io/api/v1/releases/probe/php/linux/$architecture/$version \
-    && mkdir -p /tmp/blackfire \
-    && tar zxpf /tmp/blackfire-probe.tar.gz -C /tmp/blackfire \
-    && mv /tmp/blackfire/blackfire-*.so $(php -r "echo ini_get ('extension_dir');")/blackfire.so \
-    && printf "extension=blackfire.so\nblackfire.agent_socket=tcp://blackfire:8307\n" > $PHP_INI_DIR/conf.d/blackfire.ini \
-    && rm -rf /tmp/blackfire /tmp/blackfire-probe.tar.gz
+#RUN version=$(php -r "echo PHP_MAJOR_VERSION.PHP_MINOR_VERSION;") \
+#    && architecture=$(uname -m) \
+#    && curl -A "Docker" -o /tmp/blackfire-probe.tar.gz -D - -L -s https://blackfire.io/api/v1/releases/probe/php/linux/$architecture/$version \
+#    && mkdir -p /tmp/blackfire \
+#    && tar zxpf /tmp/blackfire-probe.tar.gz -C /tmp/blackfire \
+#    && mv /tmp/blackfire/blackfire-*.so $(php -r "echo ini_get ('extension_dir');")/blackfire.so \
+#    && printf "extension=blackfire.so\nblackfire.agent_socket=tcp://blackfire:8307\n" > $PHP_INI_DIR/conf.d/blackfire.ini \
+#    && rm -rf /tmp/blackfire /tmp/blackfire-probe.tar.gz
 
 # Set root to /frontend, to avoid changing all apps
 ENV APACHE_DOCUMENT_ROOT /var/www/frontend
@@ -120,15 +120,6 @@ RUN cp "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
 # Place ng.ini into conf.d folder
 COPY ./etc/php/ng.ini "$PHP_INI_DIR/conf.d/ng.ini"
 
-# Setup PHPCS & PHPCBF
-RUN export HOME=/root && \
-			composer global require squizlabs/php_codesniffer && \
-			COMPOSER_BIN=$(composer global config --absolute bin-dir) && \
-			COMPOSER_VENDOR=$(composer global config --absolute vendor-dir) && \
-			ln -s "$COMPOSER_BIN/phpcs" /usr/local/bin && \
-			ln -s "$COMPOSER_BIN/phpcbf" /usr/local/bin && \
-			phpcs --config-set installed_paths "/opt/coding-standards,/opt/coding-standards/vendor/wp-coding-standards/wpcs"
-
 # Setup WAPU executables
 ENV PATH=/opt/wapu:$PATH
 
@@ -138,7 +129,7 @@ ENV HISTFILE=/dev/null
 # Trust pcotool over SSH
 RUN mkdir -p ~/.ssh
 RUN echo "Host *.webhosting.be\n\tStrictHostKeyChecking accept-new\n" >> /root/.ssh/config
-RUN ssh-keyscan -H pcotool01.prod.ng.pco.dk >> ~/.ssh/known_hosts
+RUN #ssh-keyscan -H pcotool01.prod.ng.pco.dk >> ~/.ssh/known_hosts
 RUN ssh-keyscan -H gitlab.peytz.dk >> ~/.ssh/known_hosts
 
 ##################
