@@ -44,6 +44,7 @@ if [[ ! -d "frontend/wp-content/uploads" ]]; then
   echo "Creating uploads folder."
   pwd;
   mkdir -p frontend/wp-content/uploads
+  chmod 777 -R frontend/wp-content/uploads
   echo "✅ uploads folder created"
 fi
 

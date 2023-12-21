@@ -8,7 +8,7 @@
 # https://github.com/evilmartians/evil_chat/blob/master/dip.yml
 # https://github.com/bibendi/schked/blob/master/dip.yml
 
-version: '7.3'
+version: '7.7.0'
 
 environment:
   MYSQL_ROOT_PASSWORD: root
@@ -23,7 +23,6 @@ compose:
     - ./docker/services/compose-database.yml
     - ./docker/services/compose-redis.yml
     - ./docker/services/compose-elasticsearch.yml
-    - ./docker/services/compose-blackfire.yml
     - ./docker/services/compose-imgproxy.yml
     - ./docker/services/compose-codesniffer.yml
     - ./docker/compose.$WP_DOCKER_USER_COMPOSE.yml
@@ -104,54 +103,8 @@ interaction:
         Usage:
           dip box-deploy <app>
 
-  pco:
-    service: wapu
-    command: ssh -q deploy@pcotool01.prod.ng.pco.dk pco
-    description: |+
-      Run PCO commands inside docker
-
-        Usage:
-          dip pco <options>
-
-  sniff:
-    service: codesniffer
-    command: >
-      phpcs -sp --standard=Peytz-Wordpress
-      --extensions=php
-      --ignore="*/assets/*,*/node_modules/*,*/vendor/*,*/tests/*,*/*.js,*/*.css"
-    description: |
-      Sniff using Peytz-WordPress standard.
-
-      Usage:
-        dip sniff .
-        dip sniff frontend/wp-content/themes
-
-    subcommands:
-      i:
-        command: phpcs -psv --ignore=*/assets/*,*/node_modules/*,*/vendor/*,*/*.js,*/*.css --standard=Peytz-WordPress
-        description: Sniff while displaying processed files and progress
-      fix:
-        command: phpcbf -ps --ignore=*/assets/*,*/node_modules/*,*/vendor/*,*/*.js,*/*.css --standard=Peytz-WordPress
-        description: Fix all fixable phpcs problems. Note that not all issues can be auto-fixed.
-      fix-no-ignores:
-        command: phpcbf -ps --standard=Peytz-WordPress
-        description: Fix all fixable phpcs problems in all files. Note that not all issues can be auto-fixed.
-      _composer-install:
-        command: sh -c 'cd coding-standards && composer install --no-ansi --no-dev --no-interaction --no-progress --optimize-autoloader'
-        description: Installs composer dependencies. It's run during "dip provision".
-
 
 provision:
-  - |-
-    if [ "." = "$DIP_WORK_DIR_REL_PATH" ]; then
-      if [ ! -d "coding-standards/.git" ]; then
-        git clone git@gitlab.peytz.dk:wp/coding-standards.git
-      else
-        echo "Pulling coding-standards updates..."
-        cd ./coding-standards && git pull origin
-      fi
-    fi
-  - dip sniff _composer-install
   - |-
     if [ "." = "$DIP_WORK_DIR_REL_PATH" ]; then
       if [ ! -d "wapu/.git" ]; then
