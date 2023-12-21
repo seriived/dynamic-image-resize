@@ -23,6 +23,7 @@ compose:
     - ./docker/services/compose-database.yml
     - ./docker/services/compose-redis.yml
     - ./docker/services/compose-elasticsearch.yml
+    - ./docker/services/compose-blackfire.yml
     - ./docker/services/compose-imgproxy.yml
     - ./docker/services/compose-codesniffer.yml
     - ./docker/compose.$WP_DOCKER_USER_COMPOSE.yml
