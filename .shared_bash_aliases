@@ -1,7 +1,3 @@
-
-# PCO tool
-alias pco='ssh -q deploy@pcotool01.prod.ng.pco.dk pco $@'
-
 # Navigation
 alias ..='cd ..'
 alias www='cd ~/wp-docker-dev-env/www/';
