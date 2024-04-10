@@ -1,4 +1,3 @@
-version: '3'
 # https://blackfire.io/docs/up-and-running/docker
 services:
   # ------------- BLACKFIRE -------------

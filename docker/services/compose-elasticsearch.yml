@@ -1,5 +1,3 @@
-version: '3'
-
 services:
   # ------------- ELASTIC STACK -------------
   elasticsearch:
