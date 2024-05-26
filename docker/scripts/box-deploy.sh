@@ -6,6 +6,8 @@ set -e
 APPID=$*
 APP_REPO="git@gitlab.peytz.dk:wp/apps/$APPID.git"
 
+# Ensure it's possible to SSH-connect to the app server
+/opt/wapu/wapu ssh:check-connection $APPID -e production
 
 # clone app repo
 if [[ ! -d "$APPID/.git" ]]; then
