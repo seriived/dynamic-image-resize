@@ -1,12 +1,24 @@
 #!/bin/bash
 
+echo "📦 box-deploy started."
+echo "This is the script that is running: https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/-/blob/master/docker/scripts/box-deploy.sh?ref_type=heads"
+
 # exit if anything fails
 set -e
 
 APPID=$*
 APP_REPO="git@gitlab.peytz.dk:wp/apps/$APPID.git"
 
+
+# Print APPID and APP_REPO
+echo -e "\n"
+echo "APPID: $APPID"
+echo "APP_REPO: $APP_REPO"
+
 # Ensure it's possible to SSH-connect to the app server
+echo -e "\n"
+echo "Checking SSH connection... With the command: "
+echo "/opt/wapu/wapu ssh:check-connection $APPID -e production"
 /opt/wapu/wapu ssh:check-connection $APPID -e production
 
 # clone app repo
@@ -38,7 +50,7 @@ if [[ ! -f ./dip.override.yml ]]; then
     APP_ID: '${APPID}'
 DIP
 
- echo "✅ dip.override.yml created"
+  echo "✅ dip.override.yml created"
 fi
 
 # Create wp-content/uploads folder if it not exists
