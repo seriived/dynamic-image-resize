@@ -104,6 +104,37 @@ interaction:
         Usage:
           dip box-deploy <app>
 
+  sniff:
+    command: >
+      docker run --rm -v $(pwd):/code harbor.peytz.dk/wp-php/tools/phpcs:latest
+      phpcs -sp --standard=Peytz-Wordpress
+      --extensions=php
+      --ignore="*/assets/*,*/node_modules/*,*/vendor/*,*/tests/*,*/*.js,*/*.css"
+      --report-full
+      --report-junit=/code/phpcs-report-files.xml
+    description: |
+      Sniff using Peytz-WordPress standard inside a Docker container.
+
+      Usage:
+        dip sniff .
+        dip sniff frontend/wp-content/themes
+
+      You need to be in a www/<app> directory.
+
+  sniff-fix:
+    command: >
+      docker run --rm -v $(pwd):/code harbor.peytz.dk/wp-php/tools/phpcs:latest
+      phpcbf -sp --standard=Peytz-Wordpress
+      --extensions=php
+      --ignore="*/assets/*,*/node_modules/*,*/vendor/*,*/tests/*,*/*.js,*/*.css"
+    description: |
+      Automatically fix coding standard violations using Peytz-Wordpress standard inside a Docker container.
+
+      Usage:
+        dip sniff-fix .
+        dip sniff-fix frontend/wp-content/themes
+
+      You need to be in a www/<app> directory.
 
 provision:
   - |-
