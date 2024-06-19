@@ -143,6 +143,12 @@ provision:
         git clone git@gitlab.peytz.dk:wp/wapu.git && chmod +x ./wapu/wapu
       else
         echo "Pulling wapu updates..."
-        cd ./wapu && git pull origin
+        cd ./wapu 
+        git fetch --tags
+        git pull origin master
       fi
     fi
+
+# The:  cd ./wapu && git fetch --tags
+# is to solve an issue MHY had here: 
+# https://iodigitalcom.slack.com/archives/C04RQHD87EU/p1718811535363359?thread_ts=1718792858.517069&cid=C04RQHD87EU
