@@ -76,6 +76,6 @@ elif [[ $wp_db_create_err != *"database exists"* ]]; then
 fi
 
 # sync-back DB from prod
-/opt/wapu/wapu db:update:local
+/opt/wapu/wapu db:update-local
 
 echo "✅ box-deploy complete"
