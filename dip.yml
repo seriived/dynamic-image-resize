@@ -138,17 +138,36 @@ interaction:
 
 provision:
   - |-
-    if [ "." = "$DIP_WORK_DIR_REL_PATH" ]; then
-      if [ ! -d "wapu/.git" ]; then
-        git clone git@gitlab.peytz.dk:wp/wapu.git && chmod +x ./wapu/wapu
-      else
-        echo "Pulling wapu updates..."
-        cd ./wapu 
-        git fetch --tags
-        git pull origin master
+    # Store the current working directory
+    current_dir=$(pwd)
+
+    # Traverse up the directory tree until we find the dip root
+    while [ "$current_dir" != "/" ]; do
+      if [ -d "$current_dir/www" ] && [ -d "$current_dir/wapu" ] && [ -f "$current_dir/dip.yml" ]; then
+        DIP_ROOT_PATH="$current_dir"
+        WAPU_PATH="$current_dir/wapu"
+        break
       fi
+      current_dir=$(dirname "$current_dir")
+    done
+
+    # Check if we found the dip root
+    if [ -z "$DIP_ROOT_PATH" ]; then
+      echo "No matching directory found"
+      exit 1
+    else
+      echo "DIP_ROOT_PATH is set to: $DIP_ROOT_PATH"
+      echo "WAPU_PATH is set to: $WAPU_PATH"
     fi
 
-# The:  cd ./wapu && git fetch --tags
-# is to solve an issue MHY had here: 
-# https://iodigitalcom.slack.com/archives/C04RQHD87EU/p1718811535363359?thread_ts=1718792858.517069&cid=C04RQHD87EU
+    # Check if the wapu repository is cloned and update or clone as needed
+    if [ ! -d "$WAPU_PATH/.git" ]; then
+      echo "Cloning wapu repository..."
+      git clone git@gitlab.peytz.dk:wp/wapu.git "$WAPU_PATH" && chmod +x "$WAPU_PATH/wapu"
+    else
+      echo "Pulling wapu updates..."
+      cd "$WAPU_PATH"
+      git fetch --tags
+      git pull origin master
+    fi
+
