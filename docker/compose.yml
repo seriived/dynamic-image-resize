@@ -1,6 +1,6 @@
 x-web-block:
   &web-block
-  image: wp-local-docker:${PHP_VERSION:-8.1}-apache
+  image: wp-local-docker:${PHP_VERSION:-8.2}-apache
   build:
     context: .
     dockerfile: Dockerfile
@@ -39,9 +39,6 @@ services:
       - *ssh-agent-volume
       - *git-config-volume
       - "${PWD}:/var/www"
-      # - type: volume
-      #   source: "${PWD}"
-      #   target: /host/www
     working_dir: /var/www/
     build:
       context: .
@@ -51,7 +48,6 @@ services:
         IMGPROXY_KEY: ${IMGPROXY_KEY:-d39dbcbc278500877f0339b4695568aa24787940cb3183956bc9e4afac94200a0e8e6a691df28af2c656c7a9bf1c8f5cc62a79f26c7646899b9f31359f2a3d33}
         IMGPROXY_SALT: ${IMGPROXY_SALT:-4bb0e133cad35e27b29d3402e12bde5dea2fd584751627ce18b6102a6a236324900bc7ed5aa6c308c0ec4113c4ec50c2b722ac08e6740edf440ac70abd056bac}
         IMGPROXY_URL: ${IMGPROXY_URL:-imgproxy-stage.peytz.dk}
-        # GITLAB_TOKEN: ${GITLAB_TOKEN}
     labels:
       # This is enableing treafik to proxy this service
       - "traefik.enable=true"
@@ -71,6 +67,7 @@ services:
 
   wapu:
     <<: *web-block
+    image: wp-local-docker:8.2-apache
     volumes:
       - *ssh-agent-volume
       - *git-config-volume
@@ -103,5 +100,3 @@ volumes:
   imgproxy-data:
   redis-data:
     driver: local
-  # opensearch-data1:
-  # opensearch-data2:

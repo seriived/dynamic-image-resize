@@ -81,6 +81,19 @@ interaction:
 
         For all app:* commands you need to be into a www/<app> directory.
 
+  phpunit:
+    service: web
+    command: vendor/bin/phpunit
+    description: |+
+      Run PHPUnit tests inside a Docker container.
+
+        Usage:
+          dip phpunit
+          dip phpunit --filter testName
+          dip phpunit path/to/test --filter testName
+
+        This command will execute PHPUnit tests in the context of your Dockerized environment.
+
   make:
     service: wapu
     command: make
