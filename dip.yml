@@ -155,6 +155,7 @@ provision:
     current_dir=$(pwd)
 
     # Traverse up the directory tree until we find the dip root
+    echo "\nDefining DIP_ROOT_PATH and WAPU_PATH..."
     while [ "$current_dir" != "/" ]; do
       if [ -d "$current_dir/www" ] && [ -d "$current_dir/wapu" ] && [ -f "$current_dir/dip.yml" ]; then
         DIP_ROOT_PATH="$current_dir"
@@ -166,19 +167,28 @@ provision:
 
     # Check if we found the dip root
     if [ -z "$DIP_ROOT_PATH" ]; then
-      echo "No matching directory found"
+      echo "\nNo matching directory found"
       exit 1
     else
-      echo "DIP_ROOT_PATH is set to: $DIP_ROOT_PATH"
+      echo "\nDIP_ROOT_PATH is set to: $DIP_ROOT_PATH"
       echo "WAPU_PATH is set to: $WAPU_PATH"
+    fi
+
+    # Check if the DIP_ROOT_PATH is a git repository
+    if [ -d "$DIP_ROOT_PATH/.git" ]; then
+      echo "\nPulling latest changes to wp-docker-dev-env from $DIP_ROOT_PATH..."
+      cd "$DIP_ROOT_PATH"
+      git pull origin master
+    else
+      echo "Error: No .git directory found in $DIP_ROOT_PATH. Skipping git pull."
     fi
 
     # Check if the wapu repository is cloned and update or clone as needed
     if [ ! -d "$WAPU_PATH/.git" ]; then
-      echo "Cloning wapu repository..."
+      echo "\nCloning wapu repository..."
       git clone git@gitlab.peytz.dk:wp/wapu.git "$WAPU_PATH" && chmod +x "$WAPU_PATH/wapu"
     else
-      echo "Pulling wapu updates..."
+      echo "\nPulling wapu updates..."
       cd "$WAPU_PATH"
       git fetch --tags
       git pull origin master
