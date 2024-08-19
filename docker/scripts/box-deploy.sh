@@ -1,5 +1,16 @@
 #!/bin/bash
 
+# Exit early, getting developers to stop using this script.
+echo "🚨"
+echo "🚨"
+echo "🚨"
+echo "🚨 This script is deprecated and will be removed in the future."
+echo "🚨 Please use 'dip wapu dev:setup-project-locally APP_NAME' instead."
+echo "🚨"
+echo "🚨"
+echo "🚨"
+exit 1
+
 echo "📦 box-deploy started."
 echo "This is the script that is running: https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/-/blob/master/docker/scripts/box-deploy.sh?ref_type=heads"
 
