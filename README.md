@@ -158,4 +158,4 @@ Switching to other apps will effectively restore the default PHP version after a
 - <https://github.com/evilmartians/evil_chat>
 - <https://github.com/bibendi/schked>
 
-.
+..
