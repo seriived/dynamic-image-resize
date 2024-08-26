@@ -1,0 +1,27 @@
+# This editorconfig should be the one used
+# in the entire project. If other .editorconfig's
+# are created, then please add a reason in the top.
+
+root = true
+
+[*]
+indent_style = tab
+indent_size = 4
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# Scripts
+[*.{cjs,js,jsx,mjs,ts,tsx}]
+indent_style = space
+indent_size = 2
+
+# Markup
+[*.{json,jsonc,toml,yaml,yml}]
+indent_style = space
+indent_size = 2
+
+# Markdown
+[*.md]
+trim_trailing_whitespace = false
