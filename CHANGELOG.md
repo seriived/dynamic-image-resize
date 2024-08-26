@@ -1,3 +1,11 @@
+# [2.2.0](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/compare/2.1.0...2.2.0) (2024-08-26)
+
+
+### Features
+
+* add wp-docker-dev-env changelog to docker containers, for version check ([498e9b6](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/commit/498e9b6c692e7e03f9031eff0ae00ed5838a88a0))
+* make a new semantic release ([a952909](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/commit/a9529096a8813d479f6f803731429f488c84d821))
+
 # [2.1.0](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/compare/2.0.0...2.1.0) (2024-08-26)
 
 
