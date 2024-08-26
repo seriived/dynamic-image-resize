@@ -1,3 +1,20 @@
+# Operating system
+.DS_Store
+
+# Deployment, config and settings
+
+# IDE and Editor
+.vscode/
+.idea/
+.notes
+.settings
+
+# Dependencies
+vendor/
+node_modules
+*.lock
+
+# Other
 /www/*
 !/www/example
 /wapu
@@ -5,6 +22,4 @@
 !.gitkeep
 /docker/compose.local.yml
 /docker/.env
-.DS_Store
-.idea
-.notes
+/tmp
