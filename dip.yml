@@ -119,7 +119,7 @@ interaction:
 
   sniff:
     command: >
-      docker run --rm -v $(pwd):/code harbor.peytz.dk/wp-php/tools/phpcs:latest
+      docker run --rm -v $(pwd):/code harbor.peytz.dk/wp-php/tools/phpcs:ab420048
       phpcs -sp --standard=Peytz-Wordpress
       --extensions=php
       --ignore="*/assets/*,*/node_modules/*,*/vendor/*,*/tests/*,*/*.js,*/*.css"
@@ -136,7 +136,7 @@ interaction:
 
   sniff-fix:
     command: >
-      docker run --rm -v $(pwd):/code harbor.peytz.dk/wp-php/tools/phpcs:latest
+      docker run --rm -v $(pwd):/code harbor.peytz.dk/wp-php/tools/phpcs:ab420048
       phpcbf -sp --standard=Peytz-Wordpress
       --extensions=php
       --ignore="*/assets/*,*/node_modules/*,*/vendor/*,*/tests/*,*/*.js,*/*.css"
