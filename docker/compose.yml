@@ -75,6 +75,7 @@ services:
       - ../wapu:/opt/wapu
       - ../coding-standards:/opt/coding-standards
       - ./scripts:/tmp/pco-scripts
+      - ../CHANGELOG.md:/opt/CHANGELOG.md  # <-- To see the wp-docker-version from Wapu
     working_dir: ${WAPU_PROJECT_PATH}
 
   # ------------- Proxy -------------
