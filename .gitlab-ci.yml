@@ -1,12 +1,9 @@
 include:
   - project: 'wp/ci-base'
-    ref: 'oab-WPINT-473-update-ci-structure'
     file: '/gitlab-ci-template.yml'
-
 
 lint:commit:
   extends: .lint:commit
 
-release:box:
+release:
   extends: .release
-  needs: ["lint:commit"]
