@@ -1,3 +1,10 @@
+# [2.4.0](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/compare/2.3.0...2.4.0) (2024-08-27)
+
+
+### Features
+
+* make new release ([42ba89b](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/commit/42ba89b5bfde4f720b2892082015c9450404acaf))
+
 # [2.3.0](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/compare/2.2.0...2.3.0) (2024-08-26)
 
 
