@@ -149,6 +149,19 @@ interaction:
 
       You need to be in a www/<app> directory.
 
+  list-large-files:
+    command: >
+      find ${1:-.} -type f -size +100M -exec du -h {} + | awk '{printf "%-10s %-s\n", $1, $2}'
+    description: |
+      List files larger than 100MB.
+
+      Usage:
+        dip list-large-files            (default path is current directory)
+        dip list-large-files .
+        dip list-large-files path/to/directory
+
+      You need to be in the root directory (wp-docker-dev-env).
+
 provision:
   - |-
     # Store the current working directory
@@ -193,4 +206,3 @@ provision:
       git fetch --tags
       git pull origin master
     fi
-
