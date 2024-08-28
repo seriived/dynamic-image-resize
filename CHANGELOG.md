@@ -1,3 +1,10 @@
+# [2.5.0](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/compare/2.4.0...2.5.0) (2024-08-28)
+
+
+### Features
+
+* make new release with better die-message on box-deploy ([810dc7d](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/commit/810dc7d589308bc1ce7825c7e675a963f6f9cac6))
+
 # [2.4.0](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/compare/2.3.0...2.4.0) (2024-08-27)
 
 
