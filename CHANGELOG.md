@@ -1,3 +1,10 @@
+# [2.6.0](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/compare/2.5.0...2.6.0) (2024-09-03)
+
+
+### Features
+
+* make git NOT ignore casing during dip provision ([850a693](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/commit/850a693984c60777a91ce26d172c600ffa86f217))
+
 # [2.5.0](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/compare/2.4.0...2.5.0) (2024-08-28)
 
 
