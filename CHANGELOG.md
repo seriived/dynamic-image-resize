@@ -1,3 +1,10 @@
+## [2.6.1](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/compare/2.6.0...2.6.1) (2024-09-19)
+
+
+### Bug Fixes
+
+* remove dip ls command ([fcdc7d9](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/commit/fcdc7d922bf2d928ca86a425a329112ecd25c7fb))
+
 # [2.6.0](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/compare/2.5.0...2.6.0) (2024-09-03)
 
 
