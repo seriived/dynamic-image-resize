@@ -1,3 +1,10 @@
+## [2.6.2](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/compare/2.6.1...2.6.2) (2024-10-02)
+
+
+### Bug Fixes
+
+* phpcs use the latest tag ([1140b8f](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/commit/1140b8f79dbba80c035412d9a2807467a2072eaf))
+
 ## [2.6.1](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/compare/2.6.0...2.6.1) (2024-09-19)
 
 
