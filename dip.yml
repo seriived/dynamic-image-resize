@@ -105,18 +105,6 @@ interaction:
 
         You need to be into a www/<app> directory.
 
-  box-deploy:
-    service: wapu
-    environment:
-      # PHP_VERSION: "8.1"
-      WAPU_PROJECT_PATH: /host/www
-    command: /tmp/pco-scripts/box-deploy.sh
-    description: |+
-      Run make target scripts.
-
-        Usage:
-          dip box-deploy <app>
-
   sniff:
     command: >
       docker run --rm -v $(pwd):/code harbor.peytz.dk/wp-php/tools/phpcs:latest
