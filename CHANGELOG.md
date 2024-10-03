@@ -1,3 +1,10 @@
+# [2.7.0](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/compare/2.6.2...2.7.0) (2024-10-03)
+
+
+### Features
+
+* update dip sniff and dip sniff-fix to use latest phpcs version ([6fcba51](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/commit/6fcba510997cf71e463576070d21c67ba60bbc10))
+
 ## [2.6.2](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env/compare/2.6.1...2.6.2) (2024-10-02)
 
 
