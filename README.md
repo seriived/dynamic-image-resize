@@ -74,27 +74,10 @@ wp-docker-dev-env
 Now your setup is done. Here is an overview of the most commonly used command (read more details further down):
 
 - `dip up -d` -> Starts the docker setup for a project. Do this in the root of the project!!
-- `dip box-deploy` -> Read below. It does A LOT of things.
 - `dip wapu` -> Runs `wapu` in a docker-container. Pretty smart!
 - `dip composer update` -> Installs composer-dependencies in the docker-setup (ensuring the PHP-version is right).
 
 Ensure you have run: [`ssh-add` and added your ssh-keys](https://gitlab.peytz.dk/wp/toolbox/wp-docker-dev-env), before doing anything that involves Gitlab.
-
-## `box-deploy` -> Get a project
-
-This will 'box-deploy' the application called: [mosaik](https://gitlab.peytz.dk/wp/apps/mosaik). [Read what mosaik is here](https://peytzco.atlassian.net/wiki/spaces/WORDPRESS/pages/224919553/Mosaik).
-
-```
-dip box-deploy mosaik
-```
-
-**What this does:**
-
-- Pulls files from Gitlab
-- Get the latest database from product
-- Runs the local-setup make-target (runs search-replaces and all that).
-
-... This command may take a LOOONG time (5-10-30 minutes).
 
 #### `dip up -d` -> Start the docker-setup (like `docker-compose up -d`)
 
