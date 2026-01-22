@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Image Resize - Documentation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 0; text-align: center; margin-bottom: 40px; }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.2em; opacity: 0.9; }
+        .content { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        h2 { color: #667eea; margin: 30px 0 15px 0; padding-bottom: 10px; border-bottom: 2px solid #667eea; }
+        h3 { color: #764ba2; margin: 20px 0 10px 0; }
+        h4 { color: #555; margin: 15px 0 10px 0; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.9em; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 20px; border-radius: 5px; overflow-x: auto; margin: 15px 0; }
+        pre code { background: none; color: inherit; padding: 0; }
+        .step { background: #f8f9fa; padding: 20px; margin: 15px 0; border-left: 4px solid #667eea; border-radius: 4px; }
+        .step-number { background: #667eea; color: white; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 10px; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 15px 0; border-radius: 4px; }
+        .success { background: #d4edda; border-left: 4px solid #28a745; padding: 15px; margin: 15px 0; border-radius: 4px; }
+        .info { background: #d1ecf1; border-left: 4px solid #17a2b8; padding: 15px; margin: 15px 0; border-radius: 4px; }
+        ul, ol { margin-left: 30px; margin-bottom: 15px; }
+        li { margin-bottom: 8px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th { background: #667eea; color: white; padding: 12px; text-align: left; }
+        table td { padding: 12px; border-bottom: 1px solid #ddd; }
+        table tr:hover { background: #f8f9fa; }
+        .toc { background: #f8f9fa; padding: 20px; border-radius: 5px; margin-bottom: 30px; }
+        .toc ul { list-style: none; margin-left: 0; }
+        .toc a { color: #667eea; text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
+        footer { text-align: center; padding: 40px 0; color: #666; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🎯 Dynamic Image Resize</h1>
+            <p>Professional On-The-Fly Image Resizing with Smart Focal Point</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Version 1.1.0 | By Seriived</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="content toc">
+            <h2>📋 Table of Contents</h2>
+            <ul>
+                <li><a href="#introduction">1. Introduction</a></li>
+                <li><a href="#requirements">2. Requirements</a></li>
+                <li><a href="#installation">3. Installation</a></li>
+                <li><a href="#configuration">4. Configuration</a></li>
+                <li><a href="#usage">5. Usage Guide</a></li>
+                <li><a href="#focal-points">6. Focal Points</a></li>
+                <li><a href="#examples">7. Code Examples</a></li>
+                <li><a href="#troubleshooting">8. Troubleshooting</a></li>
+                <li><a href="#faq">9. FAQ</a></li>
+                <li><a href="#support">10. Support</a></li>
+            </ul>
+        </div>
+
+        <div class="content" id="introduction">
+            <h2>1. Introduction</h2>
+            
+            <h3>What is Dynamic Image Resize?</h3>
+            <p>Dynamic Image Resize is a professional WordPress plugin that generates images on-the-fly with intelligent focal point cropping. Unlike traditional WordPress image handling that creates dozens of unused thumbnails, our plugin generates images dynamically only when requested.</p>
+
+            <h3>Key Features</h3>
+            <ul>
+                <li>✅ <strong>On-the-fly resizing</strong> - Images generated when first requested</li>
+                <li>✅ <strong>Smart focal point</strong> - Keep important parts visible (0-100 range)</li>
+                <li>✅ <strong>Visual focal point picker</strong> - Easy-to-use Gutenberg integration</li>
+                <li>✅ <strong>Native WordPress integration</strong> - Works with standard functions</li>
+                <li>✅ <strong>URL-based control</strong> - Simple query parameters</li>
+                <li>✅ <strong>High performance</strong> - Standalone script + intelligent caching</li>
+                <li>✅ <strong>Massive disk space savings</strong> - No pre-generated thumbnails</li>
+            </ul>
+
+            <h3>Benefits</h3>
+            <ul>
+                <li>💾 <strong>Save 70% disk space</strong> - No unused thumbnail variations</li>
+                <li>⚡ <strong>Faster backups</strong> - Smaller uploads directory</li>
+                <li>🎯 <strong>Perfect crops</strong> - Smart focal point positioning</li>
+                <li>🚀 <strong>Better performance</strong> - Efficient caching system</li>
+                <li>🎨 <strong>Complete control</strong> - Any dimensions, any time</li>
+            </ul>
+        </div>
+
+        <div class="content" id="requirements">
+            <h2>2. Requirements</h2>
+            
+            <h3>Server Requirements</h3>
+            <table>
+                <tr>
+                    <th>Component</th>
+                    <th>Minimum</th>
+                    <th>Recommended</th>
+                </tr>
+                <tr>
+                    <td>WordPress</td>
+                    <td>5.8+</td>
+                    <td>6.7+</td>
+                </tr>
+                <tr>
+                    <td>PHP</td>
+                    <td>7.4+</td>
+                    <td>8.0+</td>
+                </tr>
+                <tr>
+                    <td>Image Library</td>
+                    <td>GD</td>
+                    <td>ImageMagick</td>
+                </tr>
+                <tr>
+                    <td>Memory</td>
+                    <td>128MB</td>
+                    <td>256MB+</td>
+                </tr>
+                <tr>
+                    <td>Web Server</td>
+                    <td>Apache with mod_rewrite</td>
+                    <td>Apache or Nginx</td>
+                </tr>
+            </table>
+
+            <h3>Compatible With</h3>
+            <ul>
+                <li>✅ All WordPress themes</li>
+                <li>✅ Gutenberg Block Editor</li>
+                <li>✅ Elementor, WPBakery, Beaver Builder</li>
+                <li>✅ WooCommerce, Easy Digital Downloads</li>
+                <li>✅ ACF, Meta Box, Pods</li>
+                <li>✅ WPML, Polylang</li>
+                <li>✅ CDN services (Cloudflare, CloudFront)</li>
+            </ul>
+        </div>
+
+        <div class="content" id="installation">
+            <h2>3. Installation</h2>
+
+            <div class="step">
+                <h3><span class="step-number">1</span> Download the Plugin</h3>
+                <p>After purchasing from CodeCanyon, download the plugin ZIP file from your downloads page.</p>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">2</span> Upload to WordPress</h3>
+                <p>Go to: <strong>WordPress Admin → Plugins → Add New → Upload Plugin</strong></p>
+                <p>Click "Choose File" and select the <code>dynamic-image-resize.zip</code> file.</p>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">3</span> Install & Activate</h3>
+                <p>Click "Install Now", then "Activate Plugin"</p>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">4</span> Automatic Configuration</h3>
+                <p>The plugin automatically:</p>
+                <ul>
+                    <li>✅ Configures .htaccess rules</li>
+                    <li>✅ Sets up caching system</li>
+                    <li>✅ Registers default settings</li>
+                </ul>
+            </div>
+
+            <div class="success">
+                <strong>✅ Installation Complete!</strong><br>
+                The plugin is now ready to use. No additional configuration needed!
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Important:</strong> If images don't resize after installation, check that:<br>
+                • mod_rewrite is enabled on your server<br>
+                • .htaccess file is writable<br>
+                • Permalink structure is NOT set to "Plain"
+            </div>
+        </div>
+
+        <div class="content" id="configuration">
+            <h2>4. Configuration</h2>
+
+            <h3>Settings Panel</h3>
+            <p>Access settings at: <strong>WordPress Admin → Settings → Dynamic Image Resize</strong></p>
+
+            <h4>Image Quality (1-100%)</h4>
+            <pre><code>Default: 100%
+Recommended: 85-100%</code></pre>
+            <p>Controls the quality of generated images. Higher = better quality but larger files.</p>
+
+            <h4>Cache Duration (days)</h4>
+            <pre><code>Default: 30 days
+Range: 1-365 days</code></pre>
+            <p>How long to cache generated images before regenerating.</p>
+
+            <h4>Maximum Dimensions</h4>
+            <pre><code>Default: 4000 × 4000px
+Recommended: 2000-4000px</code></pre>
+            <p>Maximum allowed image dimensions for security.</p>
+
+            <h4>Cache Management</h4>
+            <ul>
+                <li><strong>View Statistics</strong> - See how many images are cached</li>
+                <li><strong>Clear Cache</strong> - Remove all cached images (one-click)</li>
+            </ul>
+        </div>
+
+        <div class="content" id="usage">
+            <h2>5. Usage Guide</h2>
+
+            <h3>Method 1: URL Parameters (Universal)</h3>
+            <p>Add query parameters to any image URL:</p>
+            <pre><code>&lt;img src="/uploads/photo.jpg?width=800&height=600&focal_x=35&focal_y=25"&gt;</code></pre>
+
+            <h3>Method 2: Helper Functions (Easiest)</h3>
+            <pre><code>&lt;?php
+// Set focal point once
+dir_set_focal_point($attachment_id, 35, 25);
+
+// Use everywhere
+echo dir_get_attachment_image($attachment_id, 800, 600);
+echo dir_get_attachment_image($attachment_id, 400, 400);
+?&gt;</code></pre>
+
+            <h3>Method 3: Native WordPress Functions (Recommended)</h3>
+            <pre><code>&lt;?php
+// Works with standard WordPress functions!
+the_post_thumbnail('large');
+echo wp_get_attachment_image($id, [800, 600]);
+get_the_post_thumbnail_url($post_id, 'medium');
+?&gt;</code></pre>
+
+            <div class="info">
+                <strong>💡 Pro Tip:</strong> Use native WordPress functions whenever possible. They work seamlessly with the plugin and require no code changes when switching themes.
+            </div>
+        </div>
+
+        <div class="content" id="focal-points">
+            <h2>6. Focal Points Explained</h2>
+
+            <h3>What are Focal Points?</h3>
+            <p>Focal points tell the plugin which part of an image is most important. When cropping to different aspect ratios, the focal point stays visible.</p>
+
+            <h3>Focal Point Coordinates (0-100)</h3>
+            <table>
+                <tr>
+                    <th>Position</th>
+                    <th>focal_x</th>
+                    <th>focal_y</th>
+                </tr>
+                <tr>
+                    <td>Top Left</td>
+                    <td>0</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>Top Center</td>
+                    <td>50</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>Top Right</td>
+                    <td>100</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>Center</td>
+                    <td>50</td>
+                    <td>50</td>
+                </tr>
+                <tr>
+                    <td>Bottom Left</td>
+                    <td>0</td>
+                    <td>100</td>
+                </tr>
+            </table>
+
+            <h3>Setting Focal Points</h3>
+            
+            <h4>In Gutenberg (Visual Picker):</h4>
+            <ol>
+                <li>Add an Image block</li>
+                <li>Select your image</li>
+                <li>Click "Set Focal Point" in the sidebar</li>
+                <li>Click on the image where you want to focus</li>
+                <li>Done! Focal point is saved automatically</li>
+            </ol>
+
+            <h4>Programmatically:</h4>
+            <pre><code>&lt;?php
+// For a portrait (focus on face in upper area)
+dir_set_focal_point($id, 50, 30);
+
+// For a product (focus on center)
+dir_set_focal_point($id, 50, 50);
+
+// For landscape with subject on right
+dir_set_focal_point($id, 70, 50);
+?&gt;</code></pre>
+        </div>
+
+        <div class="content" id="examples">
+            <h2>7. Code Examples</h2>
+
+            <h3>Blog Post Thumbnails</h3>
+            <pre><code>&lt;?php
+// Set focal point on faces
+dir_set_focal_point(get_post_thumbnail_id(), 50, 30);
+
+// Use in loop
+if (has_post_thumbnail()) {
+    the_post_thumbnail('large');
+}
+?&gt;</code></pre>
+
+            <h3>WooCommerce Product Images</h3>
+            <pre><code>&lt;?php
+$product = wc_get_product();
+$image_id = $product->get_image_id();
+
+// Keep product centered
+dir_set_focal_point($image_id, 50, 50);
+
+// Display product image
+echo wp_get_attachment_image($image_id, 'shop_catalog');
+?&gt;</code></pre>
+
+            <h3>Responsive Hero Images</h3>
+            <pre><code>&lt;?php
+$hero_id = get_theme_mod('hero_image');
+
+// Desktop - focus right (text overlay left)
+$desktop = dir_get_attachment_image_url($hero_id, 1920, 600, 70, 50);
+
+// Mobile - focus center
+$mobile = dir_get_attachment_image_url($hero_id, 800, 1000, 50, 50);
+?&gt;
+
+&lt;picture&gt;
+    &lt;source media="(min-width: 1024px)" srcset="&lt;?php echo $desktop; ?&gt;"&gt;
+    &lt;img src="&lt;?php echo $mobile; ?&gt;" alt="Hero"&gt;
+&lt;/picture&gt;</code></pre>
+
+            <h3>Custom Image Gallery</h3>
+            <pre><code>&lt;?php
+$gallery_ids = get_post_meta(get_the_ID(), 'gallery_images', true);
+
+foreach ($gallery_ids as $image_id) {
+    // Set focal point for each
+    dir_set_focal_point($image_id, 50, 50);
+    
+    // Display with lazy loading
+    echo wp_get_attachment_image($image_id, 'medium', false, [
+        'class' => 'gallery-item',
+        'loading' => 'lazy'
+    ]);
+}
+?&gt;</code></pre>
+
+            <h3>ACF Image Field</h3>
+            <pre><code>&lt;?php
+$image = get_field('featured_image');
+
+if ($image) {
+    // Set focal point
+    dir_set_focal_point($image['ID'], 40, 30);
+    
+    // Display
+    echo wp_get_attachment_image($image['ID'], 'large');
+}
+?&gt;</code></pre>
+        </div>
+
+        <div class="content" id="troubleshooting">
+            <h2>8. Troubleshooting</h2>
+
+            <h3>Images Not Resizing</h3>
+            
+            <h4>Check .htaccess</h4>
+            <p>Ensure these lines exist in your .htaccess BEFORE WordPress rules:</p>
+            <pre><code># BEGIN Dynamic Image Resize
+RewriteCond %{REQUEST_URI} ^/wp-content/uploads/.*\.(jpg|jpeg|png|gif|webp)$ [NC]
+RewriteCond %{QUERY_STRING} width=[0-9]+
+RewriteCond %{QUERY_STRING} height=[0-9]+
+RewriteRule .* wp-content/dir-resize.php [L,QSA]
+# END Dynamic Image Resize</code></pre>
+
+            <h4>Enable mod_rewrite</h4>
+            <pre><code>sudo a2enmod rewrite
+sudo systemctl restart apache2</code></pre>
+
+            <h4>Check PHP Extensions</h4>
+            <pre><code>php -m | grep -E '(gd|imagick)'</code></pre>
+
+            <h3>Focal Points Not Working</h3>
+            
+            <h4>Clear Cache</h4>
+            <pre><code>&lt;?php
+// Via code
+dir_clear_cache();
+
+// Or via Settings → Dynamic Image Resize → Clear Cache
+?&gt;</code></pre>
+
+            <h4>Hard Refresh Browser</h4>
+            <p>Press <code>Ctrl+Shift+R</code> (Windows) or <code>Cmd+Shift+R</code> (Mac)</p>
+
+            <h3>Performance Issues</h3>
+            
+            <h4>Increase PHP Memory</h4>
+            <p>Add to wp-config.php:</p>
+            <pre><code>define('WP_MEMORY_LIMIT', '256M');</code></pre>
+
+            <h4>Optimize Image Quality</h4>
+            <p>Reduce quality setting to 85% in plugin settings for faster processing.</p>
+
+            <h3>Permission Errors</h3>
+            <pre><code>chmod 644 wp-content/dir-resize.php
+chmod 755 wp-content/uploads</code></pre>
+        </div>
+
+        <div class="content" id="faq">
+            <h2>9. Frequently Asked Questions</h2>
+
+            <h3>Q: Does this replace WordPress image sizes?</h3>
+            <p><strong>A:</strong> Yes! You can disable automatic thumbnail generation. Images are created on-demand instead.</p>
+
+            <h3>Q: What happens to old thumbnails?</h3>
+            <p><strong>A:</strong> They remain untouched. You can delete them manually to save space.</p>
+
+            <h3>Q: Can I use this with a CDN?</h3>
+            <p><strong>A:</strong> Yes! URL parameters work perfectly with CDNs like Cloudflare.</p>
+
+            <h3>Q: Will this slow my site?</h3>
+            <p><strong>A:</strong> No! First request: 100-500ms, then cached. Subsequent: <10ms.</p>
+
+            <h3>Q: Can I change focal points later?</h3>
+            <p><strong>A:</strong> Yes! Just set a new focal point and clear cache.</p>
+
+            <h3>Q: Does it work on mobile?</h3>
+            <p><strong>A:</strong> Yes! Works on all devices.</p>
+
+            <h3>Q: Can I use different focal points per size?</h3>
+            <p><strong>A:</strong> Yes! Pass focal_x and focal_y parameters directly in URLs or functions.</p>
+
+            <h3>Q: What if I deactivate the plugin?</h3>
+            <p><strong>A:</strong> Original images are safe. Dynamic images stop generating, but your site keeps working.</p>
+
+            <h3>Q: Is it compatible with WPML?</h3>
+            <p><strong>A:</strong> Yes! Fully compatible with multilingual plugins.</p>
+
+            <h3>Q: Can I export/import settings?</h3>
+            <p><strong>A:</strong> Settings are stored in WordPress options. Use a backup plugin to export.</p>
+        </div>
+
+        <div class="content" id="support">
+            <h2>10. Support</h2>
+
+            <h3>Premium Support Included</h3>
+            <p>Your purchase includes 6 months of premium email support with:</p>
+            <ul>
+                <li>✅ 48-hour response time (usually faster!)</li>
+                <li>✅ Bug fixes and updates</li>
+                <li>✅ Installation assistance</li>
+                <li>✅ Configuration help</li>
+            </ul>
+
+            <h3>How to Get Support</h3>
+            <ol>
+                <li>Go to your CodeCanyon downloads page</li>
+                <li>Find "Dynamic Image Resize"</li>
+                <li>Click "Support" tab</li>
+                <li>Create a support ticket</li>
+            </ol>
+
+            <h3>Before Requesting Support</h3>
+            <p>Please provide:</p>
+            <ul>
+                <li>WordPress version</li>
+                <li>PHP version</li>
+                <li>Active theme name</li>
+                <li>List of active plugins</li>
+                <li>Description of the issue</li>
+                <li>Steps to reproduce</li>
+                <li>Screenshots (if applicable)</li>
+            </ul>
+
+            <h3>Useful Resources</h3>
+            <ul>
+                <li>📖 <strong>This Documentation</strong> - Complete usage guide</li>
+                <li>💻 <strong>Code Examples</strong> - See section 7</li>
+                <li>🎥 <strong>Video Tutorials</strong> - Coming soon</li>
+                <li>💬 <strong>Community Forum</strong> - CodeCanyon comments</li>
+            </ul>
+
+            <h3>Extended Support</h3>
+            <p>Need support beyond 6 months? Purchase extended support from your CodeCanyon downloads page.</p>
+
+            <div class="success">
+                <strong>Thank you for choosing Dynamic Image Resize!</strong><br>
+                We're committed to providing excellent support and regular updates.
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p><strong>Dynamic Image Resize v1.1.0</strong></p>
+            <p>Developed by Seriived | Licensed under GPL v2 or later</p>
+            <p>© 2025 All Rights Reserved</p>
+        </div>
+    </footer>
+</body>
+</html>
